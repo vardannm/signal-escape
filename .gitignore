@@ -1,0 +1,9 @@
+.tools/
+flutter-releases.json
+.dart_tool/
+build/
+.flutter-plugins-dependencies
+.idea/
+*.iml
+preview*.png
+

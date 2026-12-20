@@ -1,0 +1,23 @@
+name: night_run
+description: A single-player traffic light getaway puzzle.
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ^3.10.0
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.5
+  audioplayers: ^6.8.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+  fonts:
+    - family: Barlow
+      fonts:
+        - asset: assets/Display.ttf
+
