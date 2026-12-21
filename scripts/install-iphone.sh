@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build, sign, install and open Signal Escape on a physical iPhone.
+# Build, sign, install and open Greenlight Getaway on a physical iPhone.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ $# -gt 1 || ${1:-} == -h || ${1:-} == --help ]]; then
@@ -29,7 +29,7 @@ print(phones[0])
 PY
 )
 
-echo "Building Signal Escape for $device"
+echo "Building Greenlight Getaway for $device"
 flutter pub get
 # Flutter prepares the plugins. Xcode handles signing for the chosen device.
 flutter build ios --release --config-only --no-codesign --no-pub \
@@ -41,5 +41,5 @@ xcodebuild -quiet -workspace ios/Runner.xcworkspace -scheme Runner \
 app="$derived/Build/Products/Release-iphoneos/Runner.app"
 bundle=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")
 xcrun devicectl device install app --device "$device" "$app"
-echo "Installed Signal Escape. Keep the phone unlocked to launch it."
+echo "Installed Greenlight Getaway. Keep the phone unlocked to launch it."
 xcrun devicectl device process launch --device "$device" --terminate-existing "$bundle"

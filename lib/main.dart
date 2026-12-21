@@ -17,6 +17,10 @@ part 'progress.dart';
 part 'shop.dart';
 part 'tutorial.dart';
 
+const _brandFirst = 'Greenlight';
+const _brandSecond = 'Getaway';
+const _gameName = '$_brandFirst $_brandSecond';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -45,7 +49,7 @@ class SignalEscape extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    title: 'Signal Escape',
+    title: _gameName,
     theme: ThemeData(
       brightness: Brightness.dark,
       scaffoldBackgroundColor: ink,
@@ -530,8 +534,8 @@ class _GameScreenState extends State<GameScreen>
             child: FittedBox(
               child: Row(
                 children: [
-                  Text('SIGNAL ', style: display(30)),
-                  Text('ESCAPE', style: display(30, gold)),
+                  Text('${_brandFirst.toUpperCase()} ', style: display(30)),
+                  Text(_brandSecond.toUpperCase(), style: display(30, gold)),
                 ],
               ),
             ),

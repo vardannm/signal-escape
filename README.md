@@ -1,4 +1,6 @@
-# Signal Escape
+# Greenlight Getaway
+
+App Store subtitle: **Traffic Light Puzzle**.
 
 A portrait Flutter game about timing a getaway through fifty city maps in ten districts, from Downtown and the Harbor to Neon Heights, the Rail Yards, the Airport and finally The Grid. The app opens with a short intro: a start light counts down, the car launches, and the title and menu slide in. Tap anywhere to skip it. The main menu shows traffic in your current district and then tours the city. Its cars, police cruisers and roads use the same artwork as the missions. Swipe horizontally to browse the districts or wait 13 seconds for the next view. Menu traffic never changes the selected mission. Turn on Reduce Motion in Settings to freeze the scene.
 
@@ -88,7 +90,7 @@ On a Mac with Flutter, Python 3 and Xcode signed in to your Apple developer acco
 ./scripts/install-iphone.sh
 ```
 
-The script builds a signed release, installs it and opens Signal Escape. If multiple phones are connected, pass the UDID shown by `xcrun devicectl list devices` as the first argument. To override the default signing team, run `DEVELOPMENT_TEAM=YOUR_TEAM_ID ./scripts/install-iphone.sh`.
+The script builds a signed release, installs it and opens Greenlight Getaway. If multiple phones are connected, pass the UDID shown by `xcrun devicectl list devices` as the first argument. To override the default signing team, run `DEVELOPMENT_TEAM=YOUR_TEAM_ID ./scripts/install-iphone.sh`.
 
 ## Project layout
 

@@ -243,7 +243,7 @@ class _MainMenuState extends State<MainMenu>
               option(
                 Icons.music_note_rounded,
                 'Music',
-                'Play the Signal Escape theme when sound is on',
+                'Play the $_gameName theme when sound is on',
                 'music',
                 true,
               ),
@@ -502,7 +502,7 @@ class _Wordmark extends StatelessWidget {
     );
     return Semantics(
       header: true,
-      label: 'Signal Escape',
+      label: _gameName,
       excludeSemantics: true,
       child: Shimmer(
         opening,
@@ -535,8 +535,8 @@ class _Wordmark extends StatelessWidget {
                   ),
                   const SizedBox(width: 10),
                   for (final (word, color, begin, from) in [
-                    ('SIGNAL', Colors.white, .36, -420.0),
-                    ('ESCAPE', gold, .42, 420.0),
+                    (_brandFirst.toUpperCase(), Colors.white, .36, -420.0),
+                    (_brandSecond.toUpperCase(), gold, .42, 420.0),
                   ])
                     slam(
                       Padding(

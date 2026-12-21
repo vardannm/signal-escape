@@ -1,4 +1,4 @@
-# Signal Escape
+# Greenlight Getaway
 
 The main menu is a street view from above. Use the same road widths, district landmarks, cars and light bars as the game board. Keep mission overlays such as stop markers, route arrows and radar circles inside the playable missions.
 

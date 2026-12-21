@@ -21,4 +21,4 @@ http.createServer((req,res)=>{
     res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});
     res.end(data);
   });
-}).listen(port,'127.0.0.1',()=>console.log('Signal Escape available at http://127.0.0.1:'+port));
+}).listen(port,'127.0.0.1',()=>console.log('Greenlight Getaway available at http://127.0.0.1:'+port));

@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart' show CustomPaint;
+import 'package:flutter/material.dart' show CustomPaint, MaterialApp;
 import 'package:night_run/city.dart' show District, RiverTraffic;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:night_run/engine.dart';
@@ -32,7 +32,7 @@ void main() {
   }
 
   testWidgets(
-    'The live Signal Escape menu tours districts without changing the mission',
+    'The live Greenlight Getaway menu tours districts without changing the mission',
     (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
@@ -44,8 +44,8 @@ void main() {
       });
       final prefs = await SharedPreferences.getInstance();
       await tester.pumpWidget(SignalEscape(prefs, intro: false));
-      expect(find.text('SIGNAL'), findsOneWidget);
-      expect(find.text('ESCAPE'), findsOneWidget);
+      expect(find.text('GREENLIGHT'), findsOneWidget);
+      expect(find.text('GETAWAY'), findsOneWidget);
       int visibleDistrict() =>
           tester
               .widgetList<CustomPaint>(find.byType(CustomPaint))
@@ -87,6 +87,37 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('Greenlight Getaway title fits a narrow portrait screen', (
+    tester,
+  ) async {
+    const width = 320.0;
+    tester.view.physicalSize = const Size(width, 568);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({'audio': false});
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(SignalEscape(prefs, intro: false));
+
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).title,
+      'Greenlight Getaway',
+    );
+    final first = tester.getRect(find.text('GREENLIGHT'));
+    final second = tester.getRect(find.text('GETAWAY'));
+    expect(first.left, greaterThanOrEqualTo(0));
+    expect(second.left, greaterThan(first.right));
+    expect(second.right, lessThanOrEqualTo(width));
+    expect(first.height, greaterThan(24));
+
+    await tester.tap(find.text('PLAY'));
+    await settle(tester);
+    expect(find.text('LESSON 1 / 4'), findsOneWidget);
+    expect(find.text('GREENLIGHT '), findsOneWidget);
+    expect(find.text('GETAWAY'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   for (final reduced in [false, true]) {
     testWidgets('River traffic follows Reduce Motion ($reduced) and pause', (
