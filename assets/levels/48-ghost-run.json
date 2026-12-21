@@ -4,17 +4,41 @@
   "clock": 20,
   "par": 15.5,
   "tip": "Watch the red arrows: a patrol turns at a crossing.",
+  "obstacle": {"type": "firewall", "at": 105, "control": 0, "vertical": false},
+  "stages": [
+    {
+      "clock": 25,
+      "par": 23.0,
+      "route": {"speed": 46, "path": [[180, 432], [180, 368], [66, 368], [66, 36]]},
+      "linked": [1, 3],
+      "signals": [{"at": [66, 100], "vertical": false}, {"at": [180, 368], "vertical": false}, {"at": [66, 234], "vertical": true}, {"at": [66, 368], "vertical": false}],
+      "patrols": [{"speed": 46, "start": 43, "path": [[378, 100], [-18, 100]]}, {"speed": 39, "start": 60, "path": [[378, 100], [66, 100], [66, 486]]}],
+      "solution": [[0, 3], [14, 3], [15.25, 0]],
+      "obstacle": {"type": "firewall", "at": 245, "control": 0, "vertical": true},
+      "switches": 3
+    },
+    {
+      "clock": 15,
+      "par": 13.0,
+      "route": {"speed": 54, "path": [[66, 36], [66, 234], [294, 234], [294, 36]]},
+      "signals": [{"at": [66, 100], "vertical": false}, {"at": [294, 100], "vertical": false}, {"at": [180, 234], "vertical": true}, {"at": [294, 234], "vertical": true}],
+      "patrols": [{"speed": 42, "start": 287, "path": [[294, 486], [294, -18]]}, {"speed": 31, "start": 467, "path": [[180, -18], [180, 486]]}, {"speed": 31, "start": 0, "path": [[180, 486], [180, -18]]}],
+      "solution": [[0, 0], [0, 2], [2, 1], [6.75, 3]],
+      "obstacle": {"type": "firewall", "at": 369, "control": 3, "vertical": false},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 42, "path": [[28, 368], [66, 368], [66, 234], [294, 234], [294, 36]]},
   "signals": [
     {"at": [180, 234], "vertical": true},
     {"at": [66, 234], "vertical": false},
     {"at": [294, 234], "vertical": true},
-    {"at": [294, 100], "vertical": true}
+    {"at": [294, 100], "vertical": true, "timer": 3}
   ],
   "patrols": [
     {"speed": 51, "start": 246, "path": [[378, 100], [-18, 100]]},
     {"speed": 55, "start": 283, "path": [[-18, 234], [294, 234], [294, -18]]},
     {"speed": 52, "start": 175, "path": [[294, 486], [294, -18]]}
   ],
-  "solution": [[0, 0], [2.75, 1], [8.25, 2], [9, 3], [11, 3]]
+  "solution": [[0, 0], [2.75, 1], [8.25, 2], [9, 3]]
 }

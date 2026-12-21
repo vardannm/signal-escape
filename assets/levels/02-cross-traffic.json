@@ -4,6 +4,7 @@
   "clock": 24,
   "par": 18,
   "tip": "Watch the red circles. Wait outside them until the road clears.",
+  "obstacle": {"type": "works", "at": 131},
   "route": {"speed": 43, "path": [[294, 432], [294, 100], [30, 100]]},
   "signals": [
     {"at": [294, 234], "vertical": false},

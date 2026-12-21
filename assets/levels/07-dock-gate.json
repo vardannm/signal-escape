@@ -4,9 +4,23 @@
   "clock": 22,
   "par": 17.5,
   "tip": "One patrol turns up your street at the middle crossing. Do not meet it there.",
+  "obstacle": {"type": "bridge", "at": 477, "offset": 1.0},
+  "stages": [
+    {
+      "clock": 28,
+      "par": 24.5,
+      "route": {"speed": 40, "path": [[180, 432], [180, 368], [66, 368], [66, 36]]},
+      "linked": [0, 1],
+      "signals": [{"at": [66, 234], "vertical": false}, {"at": [66, 100], "vertical": false}, {"at": [180, 368], "vertical": false}, {"at": [66, 368], "vertical": true}],
+      "patrols": [{"speed": 34, "start": 0, "path": [[378, 234], [66, 234], [66, 486]]}, {"speed": 50, "start": 18, "path": [[378, 234], [-18, 234]]}, {"speed": 34, "start": 162, "path": [[66, 486], [66, -18]]}],
+      "solution": [[10.25, 2], [13.5, 3], [14, 0]],
+      "obstacle": {"type": "bridge", "at": 121, "offset": 3.75},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 54, "path": [[28, 368], [180, 368], [180, 100], [294, 100], [294, 432]]},
   "signals": [
-    {"at": [294, 100], "vertical": false},
+    {"at": [294, 100], "vertical": false, "timer": 3},
     {"at": [66, 368], "vertical": true},
     {"at": [294, 234], "vertical": false}
   ],
@@ -14,5 +28,5 @@
     {"speed": 44, "start": 57, "path": [[294, -18], [294, 486]]},
     {"speed": 30, "start": 369, "path": [[-18, 234], [180, 234], [180, -18]]}
   ],
-  "solution": [[0.5, 0], [3.75, 2], [8.75, 0]]
+  "solution": [[0.5, 0], [3.75, 2]]
 }

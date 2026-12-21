@@ -4,9 +4,22 @@
   "clock": 19,
   "par": 15,
   "tip": "Two patrols share one road. Count both before you go.",
+  "obstacle": {"type": "gate", "at": 353},
+  "stages": [
+    {
+      "clock": 16,
+      "par": 13.0,
+      "route": {"speed": 40, "path": [[28, 368], [180, 368], [180, 36]]},
+      "signals": [{"at": [180, 234], "vertical": true}, {"at": [66, 368], "vertical": true}, {"at": [180, 368], "vertical": true}],
+      "patrols": [{"speed": 54, "start": 41, "path": [[378, 234], [-18, 234]]}, {"speed": 42, "start": 18, "path": [[66, -18], [66, 486]]}],
+      "solution": [[2.5, 2], [4.75, 0], [5.75, 0]],
+      "obstacle": {"type": "gate", "at": 219},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 46, "path": [[28, 234], [66, 234], [66, 368], [180, 368], [180, 36]]},
   "signals": [
-    {"at": [180, 100], "vertical": true},
+    {"at": [180, 100], "vertical": true, "timer": 3},
     {"at": [66, 368], "vertical": false},
     {"at": [66, 100], "vertical": false}
   ],
@@ -14,5 +27,5 @@
     {"speed": 40, "start": 81, "path": [[-18, 100], [378, 100]]},
     {"speed": 37, "start": 322, "path": [[-18, 100], [378, 100]]}
   ],
-  "solution": [[2.5, 1], [5, 0], [10.5, 0]]
+  "solution": [[2.5, 1], [5, 0]]
 }

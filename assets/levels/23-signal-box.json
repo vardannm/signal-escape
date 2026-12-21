@@ -4,6 +4,20 @@
   "clock": 17,
   "par": 13,
   "tip": "Set a signal before you start the run.",
+  "obstacle": {"type": "freight", "at": 255, "offset": 2.25},
+  "stages": [
+    {
+      "clock": 23,
+      "par": 20.0,
+      "route": {"speed": 45, "path": [[28, 100], [66, 100], [66, 368], [294, 368], [294, 36]]},
+      "linked": [1, 3],
+      "signals": [{"at": [180, 368], "vertical": false}, {"at": [294, 234], "vertical": false}, {"at": [294, 100], "vertical": true}, {"at": [294, 368], "vertical": true}],
+      "patrols": [{"speed": 34, "start": 191, "path": [[180, -18], [180, 100], [378, 100]]}, {"speed": 35, "start": 97, "path": [[378, 100], [-18, 100]]}, {"speed": 41, "start": 338, "path": [[-18, 368], [378, 368]]}],
+      "solution": [[0, 1], [1, 2], [15.25, 2]],
+      "obstacle": {"type": "freight", "at": 735, "offset": 2.0},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 53, "path": [[66, 432], [66, 234], [180, 234], [180, 100], [332, 100]]},
   "signals": [
     {"at": [66, 368], "vertical": false},

@@ -3,18 +3,31 @@
   "difficulty": "Hard",
   "clock": 23,
   "par": 18.5,
-  "tip": "Release the middle patrol early so it clears your path.",
+  "tip": "The blue light flips back after 3s. Tap it just before you need it.",
+  "obstacle": {"type": "works", "at": 369},
+  "stages": [
+    {
+      "clock": 22,
+      "par": 19.0,
+      "route": {"speed": 44, "path": [[294, 36], [294, 368], [180, 368], [180, 36]]},
+      "signals": [{"at": [294, 368], "vertical": true}, {"at": [294, 234], "vertical": false}, {"at": [180, 368], "vertical": true}, {"at": [180, 234], "vertical": false}],
+      "patrols": [{"speed": 48, "start": 98, "path": [[-18, 100], [378, 100]]}, {"speed": 46, "start": 491, "path": [[378, 100], [66, 100], [66, 486]]}, {"speed": 55, "start": 242, "path": [[378, 100], [-18, 100]]}, {"speed": 44, "start": 243, "path": [[378, 368], [-18, 368]]}],
+      "solution": [[3.25, 1], [4.5, 0], [6.25, 0], [7.25, 2], [12, 3]],
+      "obstacle": {"type": "works", "at": 131},
+      "switches": 6
+    }
+  ],
   "route": {"speed": 49, "path": [[66, 432], [66, 234], [294, 234], [294, 100], [28, 100]]},
   "signals": [
     {"at": [66, 368], "vertical": false},
     {"at": [180, 234], "vertical": false},
     {"at": [294, 234], "vertical": true},
-    {"at": [180, 100], "vertical": false}
+    {"at": [180, 100], "vertical": false, "timer": 3}
   ],
   "patrols": [
     {"speed": 58, "start": 90, "path": [[378, 368], [-18, 368]]},
     {"speed": 44, "start": 38, "path": [[180, 486], [180, -18]]},
     {"speed": 55, "start": 78, "path": [[378, 100], [-18, 100]]}
   ],
-  "solution": [[0, 0], [0, 1], [5.7, 1], [8.5, 2], [10.25, 3], [13.75, 3]]
+  "solution": [[0, 0], [0, 1], [5.7, 1], [8.5, 2], [10.25, 3]]
 }

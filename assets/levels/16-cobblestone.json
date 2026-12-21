@@ -4,6 +4,20 @@
   "clock": 18,
   "par": 13.5,
   "tip": "Two patrols cross your route. Time each crossing.",
+  "obstacle": {"type": "gate", "at": 219},
+  "stages": [
+    {
+      "clock": 22,
+      "par": 19.0,
+      "route": {"speed": 48, "path": [[332, 100], [66, 100], [66, 368], [332, 368]]},
+      "linked": [0, 2],
+      "signals": [{"at": [180, 100], "vertical": true}, {"at": [66, 234], "vertical": false}, {"at": [180, 368], "vertical": false}],
+      "patrols": [{"speed": 42, "start": 31, "path": [[180, -18], [180, 486]]}, {"speed": 38, "start": 64, "path": [[378, 234], [-18, 234]]}],
+      "solution": [[3.25, 0], [9, 1], [12.25, 2]],
+      "obstacle": {"type": "gate", "at": 209},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 40, "path": [[28, 100], [180, 100], [180, 432]]},
   "signals": [
     {"at": [180, 234], "vertical": true},
@@ -14,5 +28,38 @@
     {"speed": 54, "start": 58, "path": [[378, 234], [-18, 234]]},
     {"speed": 42, "start": 4, "path": [[66, 486], [66, -18]]}
   ],
-  "solution": [[2.5, 2], [4.75, 0], [5.75, 0]]
+  "solution": [[2.5, 2], [4.75, 0], [5.75, 0]],
+  "heist": {
+    "name": "Royal Mint",
+    "difficulty": "Medium",
+    "clock": 20,
+    "par": 15,
+    "tip": "Wait at the blue light for the patrol to pass. It resets in 3s.",
+    "obstacle": {"type": "gate", "at": 105},
+    "stages": [
+      {
+        "clock": 27,
+        "par": 24.0,
+        "route": {"speed": 40, "path": [[180, 36], [180, 100], [66, 100], [66, 432]]},
+        "linked": [0, 1],
+        "signals": [{"at": [66, 234], "vertical": false}, {"at": [66, 368], "vertical": false}, {"at": [180, 100], "vertical": false}, {"at": [66, 100], "vertical": true}],
+        "patrols": [{"speed": 34, "start": 23, "path": [[378, 234], [66, 234], [66, -18]]}, {"speed": 50, "start": 29, "path": [[378, 234], [-18, 234]]}, {"speed": 34, "start": 195, "path": [[66, -18], [66, 486]]}],
+        "solution": [[10.25, 2], [13.5, 3], [14, 0]],
+        "obstacle": {"type": "gate", "at": 121},
+        "switches": 4
+      }
+    ],
+    "route": {"speed": 46, "path": [[28, 100], [66, 100], [66, 234], [180, 234], [180, 432]]},
+    "pickup": 229,
+    "signals": [
+      {"at": [66, 100], "vertical": false},
+      {"at": [66, 234], "vertical": false, "timer": 3},
+      {"at": [180, 234], "vertical": true}
+    ],
+    "patrols": [
+      {"path": [[66, -18], [66, 486]], "speed": 49, "start": 419},
+      {"path": [[180, -18], [180, 486]], "speed": 32, "start": 66}
+    ],
+    "solution": [[5.5, 1], [8.5, 2]]
+  }
 }

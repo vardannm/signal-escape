@@ -4,9 +4,32 @@
   "clock": 20,
   "par": 15.5,
   "tip": "A patrol drives part of your route the same way. Keep your distance.",
+  "obstacle": {"type": "scanner", "at": 255, "offset": 1.0},
+  "stages": [
+    {
+      "clock": 19,
+      "par": 16.5,
+      "route": {"speed": 50, "path": [[294, 432], [294, 100], [180, 100], [180, 432]]},
+      "signals": [{"at": [294, 234], "vertical": false}, {"at": [180, 234], "vertical": true}, {"at": [180, 368], "vertical": true}],
+      "patrols": [{"speed": 35, "start": 172, "path": [[-18, 368], [378, 368]]}, {"speed": 50, "start": 323, "path": [[378, 100], [-18, 100]]}],
+      "solution": [[2.75, 0], [4.75, 2], [13.25, 2]],
+      "obstacle": {"type": "scanner", "at": 131, "offset": 0.75},
+      "switches": 4
+    },
+    {
+      "clock": 21,
+      "par": 18.5,
+      "route": {"speed": 49, "path": [[294, 36], [294, 234], [66, 234], [66, 368], [332, 368]]},
+      "signals": [{"at": [294, 100], "vertical": false}, {"at": [180, 234], "vertical": false}, {"at": [66, 234], "vertical": true}, {"at": [180, 368], "vertical": false, "timer": 3}],
+      "patrols": [{"speed": 58, "start": 86, "path": [[-18, 100], [378, 100]]}, {"speed": 44, "start": 25, "path": [[180, -18], [180, 486]]}, {"speed": 55, "start": 72, "path": [[-18, 368], [378, 368]]}],
+      "solution": [[0, 0], [0, 1], [5.7, 1], [8.5, 2], [10.25, 3]],
+      "obstacle": {"type": "scanner", "at": 493, "offset": 0.25},
+      "switches": 5
+    }
+  ],
   "route": {"speed": 43, "path": [[66, 432], [66, 234], [180, 234], [180, 100], [28, 100]]},
   "signals": [
-    {"at": [180, 100], "vertical": true},
+    {"at": [180, 100], "vertical": true, "timer": 3},
     {"at": [66, 368], "vertical": true},
     {"at": [180, 234], "vertical": false},
     {"at": [66, 234], "vertical": true}
@@ -16,5 +39,5 @@
     {"speed": 38, "start": 140, "path": [[180, -18], [180, 486]]},
     {"speed": 49, "start": 43, "path": [[378, 100], [-18, 100]]}
   ],
-  "solution": [[2.25, 2], [6, 2], [6.5, 0], [8.75, 0]]
+  "solution": [[2.25, 2], [6, 2], [6.5, 0]]
 }

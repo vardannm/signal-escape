@@ -4,6 +4,29 @@
   "clock": 16,
   "par": 12,
   "tip": "A patrol comes along your street the other way. Let it clear first.",
+  "obstacle": {"type": "gate", "at": 265},
+  "stages": [
+    {
+      "clock": 19,
+      "par": 15.5,
+      "route": {"speed": 49, "path": [[180, 36], [180, 100], [294, 100], [294, 368], [28, 368]]},
+      "signals": [{"at": [294, 100], "vertical": true}, {"at": [294, 234], "vertical": false}, {"at": [66, 368], "vertical": false, "timer": 3}],
+      "patrols": [{"speed": 53, "start": 223, "path": [[378, 234], [-18, 234]]}, {"speed": 34, "start": 115, "path": [[66, -18], [66, 486]]}],
+      "solution": [[2.5, 0], [5.25, 1], [8, 2]],
+      "obstacle": {"type": "gate", "at": 503},
+      "switches": 4
+    },
+    {
+      "clock": 18,
+      "par": 14.5,
+      "route": {"speed": 43, "path": [[28, 368], [180, 368], [180, 234], [294, 234], [294, 432]]},
+      "signals": [{"at": [180, 368], "vertical": true}, {"at": [294, 234], "vertical": false}, {"at": [294, 368], "vertical": false}, {"at": [66, 368], "vertical": false}],
+      "patrols": [{"speed": 30, "start": 118, "path": [[294, -18], [294, 486]]}, {"speed": 51, "start": 483, "path": [[294, -18], [294, 486]]}, {"speed": 38, "start": 262, "path": [[-18, 234], [378, 234]]}],
+      "solution": [[0, 1], [0, 2], [2.25, 0], [6.5, 1]],
+      "obstacle": {"type": "gate", "at": 95},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 47, "path": [[180, 432], [180, 100], [28, 100]]},
   "signals": [
     {"at": [180, 100], "vertical": true},

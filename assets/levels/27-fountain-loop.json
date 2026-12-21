@@ -4,16 +4,39 @@
   "clock": 19,
   "par": 14.5,
   "tip": "Set a signal before you start the run.",
+  "obstacle": {"type": "ducks", "at": 503},
+  "stages": [
+    {
+      "clock": 17,
+      "par": 14.5,
+      "route": {"speed": 41, "path": [[28, 368], [66, 368], [66, 100], [332, 100]]},
+      "signals": [{"at": [66, 100], "vertical": false}, {"at": [180, 100], "vertical": false}, {"at": [294, 100], "vertical": true}, {"at": [66, 234], "vertical": true}],
+      "patrols": [{"speed": 43, "start": 103, "path": [[180, 486], [180, -18]]}, {"speed": 46, "start": 256, "path": [[180, -18], [180, 486]]}, {"speed": 41, "start": 328, "path": [[-18, 368], [66, 368], [66, -18]]}],
+      "solution": [[1.25, 0], [7.75, 1], [8.5, 1], [11.75, 2]],
+      "obstacle": {"type": "ducks", "at": 105},
+      "switches": 5
+    },
+    {
+      "clock": 21,
+      "par": 18.5,
+      "route": {"speed": 44, "path": [[294, 432], [294, 100], [180, 100], [180, 432]]},
+      "signals": [{"at": [294, 100], "vertical": true}, {"at": [294, 234], "vertical": false}, {"at": [180, 100], "vertical": true}, {"at": [180, 234], "vertical": false}],
+      "patrols": [{"speed": 48, "start": 116, "path": [[-18, 368], [378, 368]]}, {"speed": 46, "start": 497, "path": [[378, 368], [66, 368], [66, -18]]}, {"speed": 55, "start": 251, "path": [[378, 368], [-18, 368]]}, {"speed": 44, "start": 234, "path": [[378, 100], [-18, 100]]}],
+      "solution": [[3.25, 1], [4.5, 0], [6.25, 0], [7.25, 2], [12, 3]],
+      "obstacle": {"type": "ducks", "at": 131},
+      "switches": 5
+    }
+  ],
   "route": {"speed": 54, "path": [[180, 36], [180, 234], [294, 234], [294, 368], [28, 368]]},
   "signals": [
     {"at": [66, 368], "vertical": true},
     {"at": [180, 234], "vertical": true},
-    {"at": [294, 234], "vertical": false},
+    {"at": [294, 234], "vertical": false, "timer": 3},
     {"at": [180, 100], "vertical": false}
   ],
   "patrols": [
     {"speed": 46, "start": 151, "path": [[294, 486], [294, -18]]},
     {"speed": 39, "start": 12, "path": [[180, 486], [180, -18]]}
   ],
-  "solution": [[0, 0], [0, 3], [2.25, 2], [4.75, 2]]
+  "solution": [[0, 0], [0, 3], [2.25, 2]]
 }

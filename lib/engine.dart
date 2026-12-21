@@ -2,12 +2,34 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui';
 
-enum Phase { ready, driving, paused, caught, timeout, won }
+part 'obstacles.dart';
+
+enum Phase { ready, driving, paused, caught, missed, puncture, timeout, won }
 
 class Signal {
   final Offset at;
   bool vertical;
-  Signal(this.at, this.vertical);
+  final bool linked;
+  final double? duration;
+  double timer = 0;
+  double cooldown = 0;
+  Signal(this.at, this.vertical, {this.linked = false, this.duration});
+
+  void flip() {
+    vertical = !vertical;
+    // A second touch cancels a timed change, restoring the original lane.
+    timer = timer > 0 ? 0 : duration ?? 0;
+  }
+
+  void tick(double dt) {
+    if (cooldown > 0) cooldown = math.max(0, cooldown - dt);
+    if (timer == 0) return;
+    timer -= dt;
+    if (timer <= 1e-9) {
+      timer = 0;
+      vertical = !vertical;
+    }
+  }
 }
 
 class RouteLine {
@@ -41,9 +63,13 @@ class Vehicle {
   Offset get at => road.sample(distance).at;
   Offset get heading => road.sample(distance).heading;
 
-  void advance(double dt, List<Signal> signals) {
+  void advance(
+    double dt,
+    List<Signal> signals, {
+    double limit = double.infinity,
+  }) {
     final sample = road.sample(distance);
-    double move = road.speed * dt;
+    double move = math.min(road.speed * dt, limit);
     final gap = cop ? 32.0 : 51.0;
     for (final light in signals) {
       if (light.vertical == (sample.heading.dx == 0)) continue;
@@ -68,6 +94,24 @@ class Mission {
   final RouteLine path;
   final Map<Offset, bool> lights;
   final List<({RouteLine road, double start})> patrols;
+  final Set<int> linked;
+  final Map<int, double> timers;
+  // An optional side mission with a different route and a diamond pickup.
+  final Obstacle? obstacle;
+  final Mission? heist;
+  final List<Mission> stages;
+  final int? switchLimit;
+  final int stageIndex;
+  double get totalPar => stages.fold(par, (sum, m) => sum + m.par);
+  int get totalClock => stages.fold(seconds, (sum, m) => sum + m.seconds);
+  int chaseStars(double? time) => time == null
+      ? 0
+      : time <= totalPar + .0001
+      ? 3
+      : time <= (totalPar + totalClock) / 2
+      ? 2
+      : 1;
+  final double? pickup;
   // Escape within par seconds for three stars. The solver in
   // .tools/bfs_test.dart finds the fastest escape; par adds a little slack.
   final double par;
@@ -83,6 +127,14 @@ class Mission {
     this.patrols, {
     required this.par,
     this.solution = const [],
+    this.linked = const {},
+    this.timers = const {},
+    this.heist,
+    this.stages = const [],
+    this.stageIndex = 0,
+    this.switchLimit,
+    this.obstacle,
+    this.pickup,
   });
 
   // Three stars at par, two stars halfway between par and the clock.
@@ -153,10 +205,9 @@ Mission missionFromJson(Map<String, dynamic> json) {
     json['difficulty'] as String,
     json['clock'] as int,
     json['tip'] as String,
-    RouteLine(
-      [for (final p in route['path'] as List) _point(p)],
-      (route['speed'] as num).toDouble(),
-    ),
+    RouteLine([
+      for (final p in route['path'] as List) _point(p),
+    ], (route['speed'] as num).toDouble()),
     {
       for (final s in json['signals'] as List)
         _point(s['at']): s['vertical'] as bool,
@@ -164,13 +215,35 @@ Mission missionFromJson(Map<String, dynamic> json) {
     [
       for (final p in json['patrols'] as List)
         (
-          road: RouteLine(
-            [for (final n in p['path'] as List) _point(n)],
-            (p['speed'] as num).toDouble(),
-          ),
+          road: RouteLine([
+            for (final n in p['path'] as List) _point(n),
+          ], (p['speed'] as num).toDouble()),
           start: (p['start'] as num).toDouble(),
         ),
     ],
+    linked: (json['linked'] as List?)?.cast<int>().toSet() ?? const {},
+    timers: {
+      for (final (i, light) in (json['signals'] as List).indexed)
+        if (light['timer'] case final num seconds) i: seconds.toDouble(),
+    },
+    obstacle: json['obstacle'] == null
+        ? null
+        : Obstacle.fromJson(json['obstacle']),
+    pickup: (json['pickup'] as num?)?.toDouble(),
+    switchLimit: json['switches'] as int?,
+    stageIndex: json['stageIndex'] as int? ?? 0,
+    stages: [
+      for (final (i, stage) in ((json['stages'] as List?) ?? []).indexed)
+        missionFromJson({
+          'name': json['name'],
+          'difficulty': json['difficulty'],
+          'tip':
+              'Reach B within the switch limit. Taps before launch count too.',
+          'stageIndex': i + 1,
+          ...stage as Map<String, dynamic>,
+        }),
+    ],
+    heist: json['heist'] == null ? null : missionFromJson(json['heist']),
     par: (json['par'] as num).toDouble(),
     solution: [
       for (final t in (json['solution'] as List?) ?? const [])
@@ -189,44 +262,115 @@ class Run {
   final Mission mission;
   Phase phase = Phase.ready;
   late final player = Vehicle(mission.path);
+  late final Encounter? encounter = mission.obstacle == null
+      ? null
+      : Encounter(this, mission.obstacle!);
   late final cops = [
     for (final p in mission.patrols) Vehicle(p.road, p.start, true),
   ];
   late final signals = [
-    for (final entry in mission.lights.entries) Signal(entry.key, entry.value),
+    for (final (i, entry) in mission.lights.entries.indexed)
+      Signal(
+        entry.key,
+        entry.value,
+        linked: mission.linked.contains(i),
+        duration: mission.timers[i],
+      ),
   ];
   int changes = 0;
   double elapsed = 0;
   static const detection = 43.0;
   // Gadgets: Overtime adds seconds to the clock, a Jammer shrinks the radar.
   double bonus = 0;
-  double radar = detection;
+  double _radar = detection;
+  double get radar => _radar + (carrying ? 7 : 0);
+  set radar(double value) => _radar = value;
+  bool carrying = false;
+  static const pickupRadius = 48.0;
+  double get toPickup => (mission.pickup ?? double.infinity) - player.distance;
+  bool get canGrab =>
+      phase == Phase.driving && !carrying && toPickup.abs() <= pickupRadius;
+
+  bool grab() {
+    if (!canGrab) return false;
+    carrying = true;
+    return true;
+  }
+
+  // A close pass counts once, only after the player is safely clear.
+  static const nearBand = 10.0;
+  final _near = <Vehicle>{};
+  final _passed = <Vehicle>{};
+  int get closeCalls => _passed.length;
+  double lastPass = double.negativeInfinity;
+  bool slowMotion = false;
   Run(this.mission);
-  double get clock => mission.seconds + bonus;
+
+  // The diamond is delivered at the first exit. Overtime applies to the
+  // first clock, while equipment stays active for the entire chase.
+  Run nextStreet(Mission next) => Run(next)
+    ..slowMotion = slowMotion
+    ..radar = _radar;
+  double get clock =>
+      mission.seconds + bonus - (encounter?.scannedAt == null ? 0 : 2);
   double get remaining => math.max(0, clock - elapsed);
+  int? get switchesLeft =>
+      mission.switchLimit == null ? null : mission.switchLimit! - changes;
   void toggle(int index) {
+    if (switchesLeft == 0) return;
     if (phase != Phase.driving && phase != Phase.ready) return;
-    signals[index].vertical = !signals[index].vertical;
+    final signal = signals[index];
+    if (signal.cooldown > 0) return;
+    for (final other in signals) {
+      if (other == signal || (signal.linked && other.linked)) {
+        other.flip();
+        if (phase == Phase.driving && encounter?.kind == Hazard.surge) {
+          other.cooldown = Encounter.recharge;
+        }
+      }
+    }
     changes++;
   }
 
   void tick(double dt) {
     if (phase != Phase.driving) return;
+    if (slowMotion) dt *= .65;
     // Small steps keep stop lines and detection reliable even on slower devices.
     while (dt > 0 && phase == Phase.driving) {
       final step = math.min(dt, 1 / 90);
       dt -= step;
       elapsed += step;
-      player.advance(step, signals);
+      for (final signal in signals) {
+        signal.tick(step);
+      }
+      final event = encounter;
+      player.advance(
+        step * (event?.speedFactor ?? 1),
+        signals,
+        limit: event?.limit(step) ?? double.infinity,
+      );
+      event?.checkCrossing();
+      if (phase == Phase.puncture) return;
+      final at = player.at;
       for (final police in cops) {
         police.advance(step, signals);
-        if ((player.at - police.at).distance < radar) phase = Phase.caught;
+        final gap = (at - police.at).distance - radar;
+        if (gap < 0) {
+          phase = Phase.caught;
+        } else if (gap <= nearBand) {
+          _near.add(police);
+        } else if (_near.remove(police) && _passed.add(police)) {
+          lastPass = elapsed;
+        }
       }
       if (phase == Phase.caught) return;
-      if (player.distance >= player.road.length)
+      if (!carrying && toPickup < -pickupRadius) {
+        phase = Phase.missed;
+      } else if (player.distance >= player.road.length) {
         phase = Phase.won;
-      else if (remaining <= 0)
+      } else if (remaining <= 0) {
         phase = Phase.timeout;
+      }
     }
   }
 }

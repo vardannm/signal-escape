@@ -4,7 +4,32 @@
   "clock": 17,
   "par": 12.5,
   "tip": "A patrol drives part of your route the same way. Keep your distance.",
+  "obstacle": {"type": "scanner", "at": 239, "offset": 2.25},
+  "stages": [
+    {
+      "clock": 17,
+      "par": 14.5,
+      "route": {"speed": 54, "path": [[180, 432], [180, 234], [66, 234], [66, 100], [332, 100]]},
+      "signals": [{"at": [294, 100], "vertical": true}, {"at": [180, 234], "vertical": true}, {"at": [66, 234], "vertical": false, "timer": 3}, {"at": [180, 368], "vertical": false}],
+      "patrols": [{"speed": 46, "start": 149, "path": [[66, -18], [66, 486]]}, {"speed": 39, "start": 30, "path": [[180, -18], [180, 486]]}],
+      "solution": [[0, 0], [0, 3], [2.25, 2]],
+      "obstacle": {"type": "scanner", "at": 255, "offset": 1.25},
+      "switches": 4
+    },
+    {
+      "clock": 16,
+      "par": 14.0,
+      "route": {"speed": 47, "path": [[294, 36], [294, 234], [66, 234], [66, 432]]},
+      "linked": [0, 1],
+      "signals": [{"at": [66, 368], "vertical": true}, {"at": [66, 234], "vertical": true}, {"at": [180, 234], "vertical": false, "timer": 3}, {"at": [294, 234], "vertical": false}],
+      "patrols": [{"speed": 56, "start": 298, "path": [[-18, 368], [180, 368], [180, -18]]}, {"speed": 43, "start": 166, "path": [[180, 486], [180, -18]]}, {"speed": 30, "start": 93, "path": [[-18, 234], [180, 234], [180, -18]]}],
+      "solution": [[2, 2], [2.5, 2], [3, 3], [7.75, 1], [8.5, 0]],
+      "obstacle": {"type": "scanner", "at": 493, "offset": 3.75},
+      "switches": 5
+    }
+  ],
   "route": {"speed": 51, "path": [[332, 368], [294, 368], [294, 100], [28, 100]]},
+  "linked": [2, 3],
   "signals": [
     {"at": [294, 368], "vertical": true},
     {"at": [294, 100], "vertical": true},
@@ -15,5 +40,5 @@
     {"speed": 49, "start": 89, "path": [[66, 486], [66, -18]]},
     {"speed": 45, "start": 395, "path": [[378, 100], [-18, 100]]}
   ],
-  "solution": [[3, 1], [5, 1], [5.75, 3], [6.75, 2], [8.25, 2]]
+  "solution": [[3, 1], [5, 1], [5.75, 3], [8.25, 2]]
 }

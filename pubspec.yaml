@@ -15,7 +15,12 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/
+    - assets/busted.wav
+    - assets/escape.wav
+    - assets/go.wav
+    - assets/switch.wav
+    - assets/night-run.m4a
+    - assets/Barlow-license.txt
     - assets/levels/
   fonts:
     - family: Barlow

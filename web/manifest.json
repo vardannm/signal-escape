@@ -1,6 +1,6 @@
 {
-    "name": "Night Run",
-    "short_name": "Night Run",
+    "name": "Signal Escape",
+    "short_name": "Signal Escape",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0b0e18",

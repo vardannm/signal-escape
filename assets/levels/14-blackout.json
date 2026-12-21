@@ -4,7 +4,21 @@
   "clock": 15,
   "par": 11,
   "tip": "Four patrols and a short clock. Set your first signals before you start.",
+  "obstacle": {"type": "surge"},
+  "stages": [
+    {
+      "clock": 18,
+      "par": 15.0,
+      "route": {"speed": 43, "path": [[294, 36], [294, 234], [180, 234], [180, 368], [332, 368]]},
+      "signals": [{"at": [180, 368], "vertical": true, "timer": 3}, {"at": [294, 100], "vertical": true}, {"at": [180, 234], "vertical": false}, {"at": [294, 234], "vertical": true}],
+      "patrols": [{"speed": 30, "start": 294, "path": [[294, -18], [294, 486]]}, {"speed": 38, "start": 143, "path": [[180, 486], [180, -18]]}, {"speed": 49, "start": 45, "path": [[-18, 368], [378, 368]]}],
+      "solution": [[2.25, 2], [6, 2], [6.5, 0]],
+      "obstacle": {"type": "surge"},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 54, "path": [[294, 36], [294, 234], [180, 234], [180, 432]]},
+  "linked": [1, 3],
   "signals": [
     {"at": [294, 100], "vertical": false},
     {"at": [180, 368], "vertical": true},
@@ -17,5 +31,5 @@
     {"speed": 33, "start": 297, "path": [[-18, 234], [378, 234]]},
     {"speed": 34, "start": 96, "path": [[-18, 100], [378, 100]]}
   ],
-  "solution": [[0, 0], [0, 3], [2.5, 2], [4.5, 1], [7, 1]]
+  "solution": [[0, 0], [2.5, 2], [4.5, 1], [7, 1]]
 }

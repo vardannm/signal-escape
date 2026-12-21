@@ -4,6 +4,29 @@
   "clock": 24,
   "par": 19,
   "tip": "The last run. Every street is watched, so plan the whole route first.",
+  "obstacle": {"type": "surge"},
+  "stages": [
+    {
+      "clock": 18,
+      "par": 15.0,
+      "route": {"speed": 43, "path": [[66, 36], [66, 234], [180, 234], [180, 368], [28, 368]]},
+      "signals": [{"at": [180, 368], "vertical": true, "timer": 3}, {"at": [66, 100], "vertical": true}, {"at": [180, 234], "vertical": false}, {"at": [66, 234], "vertical": true}],
+      "patrols": [{"speed": 30, "start": 301, "path": [[66, -18], [66, 486]]}, {"speed": 38, "start": 126, "path": [[180, 486], [180, -18]]}, {"speed": 49, "start": 58, "path": [[378, 368], [-18, 368]]}],
+      "solution": [[2.25, 2], [6, 2], [6.5, 0]],
+      "obstacle": {"type": "surge"},
+      "switches": 4
+    },
+    {
+      "clock": 22,
+      "par": 18.5,
+      "route": {"speed": 49, "path": [[66, 36], [66, 234], [294, 234], [294, 368], [28, 368]]},
+      "signals": [{"at": [66, 100], "vertical": false}, {"at": [180, 234], "vertical": false}, {"at": [294, 234], "vertical": true}, {"at": [180, 368], "vertical": false, "timer": 3}],
+      "patrols": [{"speed": 58, "start": 94, "path": [[378, 100], [-18, 100]]}, {"speed": 44, "start": 55, "path": [[180, -18], [180, 486]]}, {"speed": 55, "start": 88, "path": [[378, 368], [-18, 368]]}],
+      "solution": [[0, 0], [0, 1], [5.7, 1], [8.5, 2], [10.25, 3]],
+      "obstacle": {"type": "surge"},
+      "switches": 5
+    }
+  ],
   "route": {"speed": 44, "path": [[66, 432], [66, 100], [180, 100], [180, 432]]},
   "signals": [
     {"at": [66, 100], "vertical": true},

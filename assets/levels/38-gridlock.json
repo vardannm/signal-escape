@@ -4,7 +4,33 @@
   "clock": 16,
   "par": 11.5,
   "tip": "Set a signal before you start the run.",
+  "obstacle": {"type": "taxi", "at": 369},
+  "stages": [
+    {
+      "clock": 21,
+      "par": 18.5,
+      "route": {"speed": 46, "path": [[66, 36], [66, 100], [294, 100], [294, 368], [28, 368]]},
+      "linked": [0, 1],
+      "signals": [{"at": [180, 100], "vertical": true}, {"at": [294, 100], "vertical": false}, {"at": [66, 368], "vertical": true}, {"at": [180, 368], "vertical": false}],
+      "patrols": [{"speed": 50, "start": 95, "path": [[-18, 234], [378, 234]]}, {"speed": 45, "start": 459, "path": [[294, -18], [294, 486]]}],
+      "solution": [[2.75, 0], [3.25, 1], [15.75, 2]],
+      "obstacle": {"type": "taxi", "at": 359},
+      "switches": 4
+    },
+    {
+      "clock": 30,
+      "par": 28.0,
+      "route": {"speed": 43, "path": [[294, 36], [294, 234], [28, 234]]},
+      "linked": [2, 3],
+      "signals": [{"at": [180, 234], "vertical": false}, {"at": [66, 234], "vertical": true}, {"at": [294, 234], "vertical": true}, {"at": [294, 100], "vertical": true}],
+      "patrols": [{"speed": 30, "start": 561, "path": [[66, 486], [66, 234], [378, 234]]}, {"speed": 42, "start": 22, "path": [[180, -18], [180, 100], [378, 100]]}, {"speed": 30, "start": 40, "path": [[378, 234], [-18, 234]]}],
+      "solution": [[0, 0], [2.5, 2], [10.25, 1], [13.5, 0], [19.25, 2], [21.5, 0], [22.5, 0]],
+      "obstacle": {"type": "taxi", "at": 369},
+      "switches": 7
+    }
+  ],
   "route": {"speed": 47, "path": [[66, 36], [66, 234], [332, 234]]},
+  "linked": [0, 2],
   "signals": [
     {"at": [294, 234], "vertical": true},
     {"at": [66, 234], "vertical": true},
@@ -15,5 +41,5 @@
     {"speed": 54, "start": 154, "path": [[-18, 100], [378, 100]]},
     {"speed": 31, "start": 318, "path": [[180, -18], [180, 100], [66, 100], [66, 486]]}
   ],
-  "solution": [[0, 0], [1.5, 1], [3, 1], [4.25, 2]]
+  "solution": [[0, 0], [1.5, 1], [3, 1]]
 }

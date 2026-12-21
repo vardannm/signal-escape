@@ -4,6 +4,19 @@
   "clock": 20,
   "par": 15.5,
   "tip": "Two patrols climb the street you finish on, at different speeds. Watch both.",
+  "obstacle": {"type": "surge"},
+  "stages": [
+    {
+      "clock": 19,
+      "par": 15.5,
+      "route": {"speed": 42, "path": [[332, 100], [294, 100], [294, 234], [66, 234], [66, 432]]},
+      "signals": [{"at": [180, 234], "vertical": true}, {"at": [294, 234], "vertical": false}, {"at": [66, 234], "vertical": true}, {"at": [66, 368], "vertical": true, "timer": 3}],
+      "patrols": [{"speed": 51, "start": 264, "path": [[-18, 368], [378, 368]]}, {"speed": 55, "start": 296, "path": [[378, 234], [66, 234], [66, 486]]}, {"speed": 52, "start": 189, "path": [[66, -18], [66, 486]]}],
+      "solution": [[0, 0], [2.75, 1], [8.25, 2], [9, 3]],
+      "obstacle": {"type": "surge"},
+      "switches": 5
+    }
+  ],
   "route": {"speed": 43, "path": [[332, 100], [180, 100], [180, 234], [66, 234], [66, 36]]},
   "signals": [
     {"at": [180, 100], "vertical": true},

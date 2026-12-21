@@ -4,6 +4,30 @@
   "clock": 17,
   "par": 13,
   "tip": "A patrol comes along your street the other way. Let it clear first.",
+  "obstacle": {"type": "firewall", "at": 369, "control": 1, "vertical": false},
+  "stages": [
+    {
+      "clock": 20,
+      "par": 17.5,
+      "route": {"speed": 51, "path": [[294, 36], [294, 368], [180, 368], [180, 100], [28, 100]]},
+      "linked": [0, 3],
+      "signals": [{"at": [66, 100], "vertical": false}, {"at": [180, 368], "vertical": false}, {"at": [294, 100], "vertical": false}, {"at": [180, 100], "vertical": false}],
+      "patrols": [{"speed": 57, "start": 179, "path": [[66, 486], [66, -18]]}, {"speed": 31, "start": 173, "path": [[180, 486], [180, -18]]}, {"speed": 41, "start": 255, "path": [[294, -18], [294, 368], [-18, 368]]}, {"speed": 32, "start": 185, "path": [[66, -18], [66, 100], [378, 100]]}],
+      "solution": [[0, 2], [2, 3], [14, 0]],
+      "obstacle": {"type": "firewall", "at": 389, "control": 0, "vertical": true},
+      "switches": 3
+    },
+    {
+      "clock": 18,
+      "par": 15.5,
+      "route": {"speed": 42, "path": [[28, 100], [66, 100], [66, 234], [294, 234], [294, 432]]},
+      "signals": [{"at": [180, 234], "vertical": true}, {"at": [66, 234], "vertical": false}, {"at": [294, 234], "vertical": true}, {"at": [294, 368], "vertical": true, "timer": 3}],
+      "patrols": [{"speed": 51, "start": 261, "path": [[378, 368], [-18, 368]]}, {"speed": 55, "start": 286, "path": [[-18, 234], [294, 234], [294, 486]]}, {"speed": 52, "start": 174, "path": [[294, -18], [294, 486]]}],
+      "solution": [[0, 0], [2.75, 1], [8.25, 2], [9, 3]],
+      "obstacle": {"type": "firewall", "at": 343, "control": 0, "vertical": false},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 51, "path": [[180, 432], [180, 368], [66, 368], [66, 234], [332, 234]]},
   "signals": [
     {"at": [180, 368], "vertical": true},
@@ -16,5 +40,52 @@
     {"speed": 46, "start": 595, "path": [[294, -18], [294, 368], [-18, 368]]},
     {"speed": 32, "start": 38, "path": [[-18, 234], [378, 234]]}
   ],
-  "solution": [[0.25, 3], [2.25, 1], [4.75, 3], [6.5, 2], [7.5, 2]]
+  "solution": [[0.25, 3], [2.25, 1], [4.75, 3], [6.5, 2], [7.5, 2]],
+  "heist": {
+    "name": "The Last Cut",
+    "difficulty": "Master",
+    "clock": 24,
+    "par": 19,
+    "tip": "Watch the blue timer and the purple pair on the final stretch.",
+    "obstacle": {"type": "firewall", "at": 503, "control": 3, "vertical": false},
+    "stages": [
+      {
+        "clock": 24,
+        "par": 21.5,
+        "route": {"speed": 43, "path": [[294, 432], [294, 100], [66, 100], [66, 432]]},
+        "signals": [{"at": [294, 368], "vertical": true}, {"at": [294, 234], "vertical": false}, {"at": [180, 100], "vertical": false}, {"at": [66, 368], "vertical": false}, {"at": [294, 100], "vertical": true, "timer": 3}],
+        "patrols": [{"speed": 31, "start": 367, "path": [[378, 100], [-18, 100]]}, {"speed": 42, "start": 309, "path": [[378, 234], [294, 234], [294, -18]]}],
+        "solution": [[0, 3], [2.5, 4], [3, 1]],
+        "obstacle": {"type": "firewall", "at": 389, "control": 1, "vertical": true},
+        "switches": 3
+      },
+      {
+        "clock": 16,
+        "par": 14.0,
+        "route": {"speed": 47, "path": [[294, 36], [294, 234], [66, 234], [66, 432]]},
+        "linked": [0, 1],
+        "signals": [{"at": [66, 368], "vertical": true}, {"at": [66, 234], "vertical": true}, {"at": [180, 234], "vertical": false, "timer": 3}, {"at": [294, 234], "vertical": false}],
+        "patrols": [{"speed": 56, "start": 298, "path": [[-18, 368], [180, 368], [180, -18]]}, {"speed": 43, "start": 172, "path": [[180, 486], [180, -18]]}, {"speed": 30, "start": 96, "path": [[-18, 234], [180, 234], [180, -18]]}],
+        "solution": [[2, 2], [2.5, 2], [3, 3], [7.75, 1], [8.5, 0]],
+        "obstacle": {"type": "firewall", "at": 493, "control": 3, "vertical": true},
+        "switches": 5
+      }
+    ],
+    "route": {"speed": 49, "path": [[180, 432], [180, 368], [66, 368], [66, 100], [294, 100], [294, 234], [332, 234]]},
+    "pickup": 617,
+    "linked": [3, 4],
+    "signals": [
+      {"at": [66, 368], "vertical": false},
+      {"at": [66, 234], "vertical": true, "timer": 3},
+      {"at": [180, 100], "vertical": false},
+      {"at": [294, 100], "vertical": true},
+      {"at": [294, 234], "vertical": false}
+    ],
+    "patrols": [
+      {"path": [[-18, 234], [378, 234]], "speed": 39, "start": 2},
+      {"path": [[180, 486], [180, -18]], "speed": 45, "start": 467},
+      {"path": [[294, -18], [294, 486]], "speed": 38, "start": 338}
+    ],
+    "solution": [[2, 1], [9, 2], [10, 2], [11, 4]]
+  }
 }

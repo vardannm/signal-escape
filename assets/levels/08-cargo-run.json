@@ -4,7 +4,21 @@
   "clock": 24,
   "par": 19.5,
   "tip": "You share the east street with a patrol heading your way. Keep your distance.",
+  "obstacle": {"type": "bridge", "at": 617, "offset": 3.5},
+  "stages": [
+    {
+      "clock": 18,
+      "par": 15.0,
+      "route": {"speed": 43, "path": [[294, 432], [294, 234], [180, 234], [180, 100], [332, 100]]},
+      "signals": [{"at": [180, 100], "vertical": true, "timer": 3}, {"at": [294, 368], "vertical": true}, {"at": [180, 234], "vertical": false}, {"at": [294, 234], "vertical": true}],
+      "patrols": [{"speed": 30, "start": 291, "path": [[294, 486], [294, -18]]}, {"speed": 38, "start": 142, "path": [[180, -18], [180, 486]]}, {"speed": 49, "start": 60, "path": [[-18, 100], [378, 100]]}],
+      "solution": [[2.25, 2], [6, 2], [6.5, 0]],
+      "obstacle": {"type": "bridge", "at": 503, "offset": 2.0},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 46, "path": [[66, 432], [66, 368], [294, 368], [294, 100], [28, 100]]},
+  "linked": [0, 1],
   "signals": [
     {"at": [180, 368], "vertical": true},
     {"at": [294, 368], "vertical": false},
@@ -15,5 +29,5 @@
     {"speed": 50, "start": 94, "path": [[-18, 234], [378, 234]]},
     {"speed": 45, "start": 456, "path": [[294, 486], [294, -18]]}
   ],
-  "solution": [[2.75, 0], [3.25, 1], [5, 1], [15.75, 2]]
+  "solution": [[2.75, 0], [3.25, 1], [15.75, 2]]
 }

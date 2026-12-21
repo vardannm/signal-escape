@@ -4,6 +4,31 @@
   "clock": 14,
   "par": 9.5,
   "tip": "Three patrols, one route. Switch early and keep rolling.",
+  "obstacle": {"type": "scanner", "at": 235, "offset": 1.25},
+  "stages": [
+    {
+      "clock": 19,
+      "par": 16.5,
+      "route": {"speed": 52, "path": [[66, 36], [66, 100], [294, 100], [294, 368], [28, 368]]},
+      "linked": [2, 3],
+      "signals": [{"at": [180, 368], "vertical": false}, {"at": [294, 234], "vertical": true}, {"at": [180, 100], "vertical": true}, {"at": [66, 100], "vertical": false}, {"at": [66, 234], "vertical": false}],
+      "patrols": [{"speed": 47, "start": 544, "path": [[66, 486], [66, 234], [378, 234]]}, {"speed": 50, "start": 189, "path": [[-18, 234], [378, 234]]}],
+      "solution": [[0.25, 3], [5.5, 1], [7, 1]],
+      "obstacle": {"type": "scanner", "at": 235, "offset": 1.5},
+      "switches": 4
+    },
+    {
+      "clock": 30,
+      "par": 28.0,
+      "route": {"speed": 43, "path": [[66, 36], [66, 234], [332, 234]]},
+      "linked": [2, 3],
+      "signals": [{"at": [180, 234], "vertical": false}, {"at": [294, 234], "vertical": true}, {"at": [66, 234], "vertical": true}, {"at": [66, 100], "vertical": true}],
+      "patrols": [{"speed": 30, "start": 550, "path": [[294, 486], [294, 234], [-18, 234]]}, {"speed": 42, "start": 0, "path": [[180, -18], [180, 100], [-18, 100]]}, {"speed": 30, "start": 52, "path": [[-18, 234], [378, 234]]}],
+      "solution": [[0, 0], [2.5, 2], [10.25, 1], [13.5, 0], [19.25, 2], [21.5, 0], [22.5, 0]],
+      "obstacle": {"type": "scanner", "at": 131, "offset": 0.75},
+      "switches": 7
+    }
+  ],
   "route": {"speed": 41, "path": [[66, 36], [66, 100], [332, 100]]},
   "signals": [
     {"at": [180, 100], "vertical": true},

@@ -4,7 +4,32 @@
   "clock": 19,
   "par": 14,
   "tip": "A patrol comes along your street the other way. Let it clear first.",
+  "obstacle": {"type": "spikes", "at": 379},
+  "stages": [
+    {
+      "clock": 19,
+      "par": 16.5,
+      "route": {"speed": 52, "path": [[66, 432], [66, 368], [294, 368], [294, 100], [28, 100]]},
+      "linked": [2, 3],
+      "signals": [{"at": [180, 100], "vertical": false}, {"at": [294, 234], "vertical": true}, {"at": [180, 368], "vertical": true}, {"at": [66, 368], "vertical": false}, {"at": [66, 234], "vertical": false}],
+      "patrols": [{"speed": 47, "start": 539, "path": [[66, -18], [66, 234], [378, 234]]}, {"speed": 50, "start": 195, "path": [[-18, 234], [378, 234]]}],
+      "solution": [[0.25, 3], [5.5, 1], [7, 1]],
+      "obstacle": {"type": "spikes", "at": 235},
+      "switches": 3
+    },
+    {
+      "clock": 18,
+      "par": 16.0,
+      "route": {"speed": 46, "path": [[180, 36], [180, 234], [66, 234], [66, 368], [332, 368]]},
+      "signals": [{"at": [294, 368], "vertical": false}, {"at": [180, 234], "vertical": false}, {"at": [66, 368], "vertical": true, "timer": 3}, {"at": [180, 100], "vertical": true}],
+      "patrols": [{"speed": 36, "start": 321, "path": [[-18, 100], [378, 100]]}, {"speed": 51, "start": 340, "path": [[294, -18], [294, 486]]}, {"speed": 52, "start": 10, "path": [[-18, 368], [378, 368]]}],
+      "solution": [[3, 1], [5, 2], [11.75, 0], [13.5, 0]],
+      "obstacle": {"type": "spikes", "at": 379},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 47, "path": [[66, 36], [66, 234], [180, 234], [180, 100], [332, 100]]},
+  "linked": [0, 4],
   "signals": [
     {"at": [66, 234], "vertical": false},
     {"at": [294, 100], "vertical": true},
@@ -17,5 +42,5 @@
     {"speed": 56, "start": 102, "path": [[294, 486], [294, -18]]},
     {"speed": 33, "start": 172, "path": [[378, 100], [-18, 100]]}
   ],
-  "solution": [[0.25, 4], [1.75, 0], [8.25, 3], [10.5, 1]]
+  "solution": [[0.25, 4], [8.25, 3], [10.5, 1]]
 }

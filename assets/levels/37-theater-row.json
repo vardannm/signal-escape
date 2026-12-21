@@ -4,17 +4,41 @@
   "clock": 15,
   "par": 10.5,
   "tip": "A patrol comes along your street the other way. Let it clear first.",
+  "obstacle": {"type": "taxi", "at": 229},
+  "stages": [
+    {
+      "clock": 19,
+      "par": 16.5,
+      "route": {"speed": 50, "path": [[66, 432], [66, 100], [180, 100], [180, 432]]},
+      "signals": [{"at": [66, 234], "vertical": false}, {"at": [180, 234], "vertical": true}, {"at": [180, 368], "vertical": true}],
+      "patrols": [{"speed": 35, "start": 173, "path": [[378, 368], [-18, 368]]}, {"speed": 50, "start": 337, "path": [[-18, 100], [378, 100]]}],
+      "solution": [[2.75, 0], [4.75, 2], [13.25, 2]],
+      "obstacle": {"type": "taxi", "at": 265},
+      "switches": 4
+    },
+    {
+      "clock": 16,
+      "par": 14.0,
+      "route": {"speed": 47, "path": [[66, 36], [66, 234], [294, 234], [294, 432]]},
+      "linked": [0, 1],
+      "signals": [{"at": [294, 368], "vertical": true}, {"at": [294, 234], "vertical": true}, {"at": [180, 234], "vertical": false, "timer": 3}, {"at": [66, 234], "vertical": false}],
+      "patrols": [{"speed": 56, "start": 277, "path": [[378, 368], [180, 368], [180, -18]]}, {"speed": 43, "start": 161, "path": [[180, 486], [180, -18]]}, {"speed": 30, "start": 70, "path": [[378, 234], [180, 234], [180, -18]]}],
+      "solution": [[2, 2], [2.5, 2], [3, 3], [7.75, 1], [8.5, 0]],
+      "obstacle": {"type": "taxi", "at": 369},
+      "switches": 5
+    }
+  ],
   "route": {"speed": 50, "path": [[332, 234], [294, 234], [294, 100], [28, 100]]},
   "signals": [
     {"at": [294, 234], "vertical": true},
     {"at": [180, 100], "vertical": true},
     {"at": [294, 100], "vertical": false},
-    {"at": [66, 100], "vertical": false}
+    {"at": [66, 100], "vertical": false, "timer": 3}
   ],
   "patrols": [
     {"speed": 38, "start": 357, "path": [[378, 100], [294, 100], [294, 486]]},
     {"speed": 41, "start": 482, "path": [[294, 486], [294, -18]]},
     {"speed": 51, "start": 310, "path": [[66, 486], [66, -18]]}
   ],
-  "solution": [[0.75, 3], [2.25, 2], [4.5, 1], [6.75, 3]]
+  "solution": [[0.75, 3], [2.25, 2], [4.5, 1]]
 }

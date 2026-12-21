@@ -4,6 +4,19 @@
   "clock": 21,
   "par": 16.5,
   "tip": "Three patrols on three roads. Switch early and keep rolling.",
+  "obstacle": {"type": "surge"},
+  "stages": [
+    {
+      "clock": 16,
+      "par": 13.0,
+      "route": {"speed": 50, "path": [[294, 432], [294, 368], [66, 368], [66, 36]]},
+      "signals": [{"at": [66, 234], "vertical": false}, {"at": [66, 100], "vertical": false}, {"at": [180, 368], "vertical": true}, {"at": [294, 100], "vertical": true}],
+      "patrols": [{"speed": 35, "start": 78, "path": [[-18, 100], [378, 100]]}, {"speed": 53, "start": 459, "path": [[180, 486], [180, 100], [378, 100]]}],
+      "solution": [[0, 0], [0, 1], [2.5, 2]],
+      "obstacle": {"type": "surge"},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 49, "path": [[294, 432], [294, 100], [180, 100], [180, 234], [28, 234]]},
   "signals": [
     {"at": [66, 234], "vertical": false},

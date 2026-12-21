@@ -4,9 +4,22 @@
   "clock": 17,
   "par": 12.5,
   "tip": "A patrol takes the same corner you do. Never be side by side.",
+  "obstacle": {"type": "surge"},
+  "stages": [
+    {
+      "clock": 25,
+      "par": 21.5,
+      "route": {"speed": 43, "path": [[66, 36], [66, 368], [294, 368], [294, 36]]},
+      "signals": [{"at": [66, 100], "vertical": true}, {"at": [66, 234], "vertical": false}, {"at": [180, 368], "vertical": false}, {"at": [294, 100], "vertical": false}, {"at": [66, 368], "vertical": true, "timer": 3}],
+      "patrols": [{"speed": 31, "start": 380, "path": [[-18, 368], [378, 368]]}, {"speed": 42, "start": 292, "path": [[-18, 234], [66, 234], [66, 486]]}],
+      "solution": [[0, 3], [2.5, 4], [3, 1]],
+      "obstacle": {"type": "surge"},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 44, "path": [[332, 368], [294, 368], [294, 234], [180, 234], [180, 36]]},
   "signals": [
-    {"at": [180, 100], "vertical": true},
+    {"at": [180, 100], "vertical": true, "timer": 3},
     {"at": [180, 234], "vertical": true},
     {"at": [294, 368], "vertical": true}
   ],
@@ -15,5 +28,39 @@
     {"speed": 33, "start": 371, "path": [[378, 100], [-18, 100]]},
     {"speed": 51, "start": 321, "path": [[378, 368], [-18, 368]]}
   ],
-  "solution": [[5.25, 1], [5.75, 0], [8.25, 0]]
+  "solution": [[5.25, 1], [5.75, 0]],
+  "heist": {
+    "name": "Neon Crown",
+    "difficulty": "Hard",
+    "clock": 22,
+    "par": 17,
+    "tip": "Turn the purple pair before starting. Switch back after the pickup.",
+    "obstacle": {"type": "surge"},
+    "stages": [
+      {
+        "clock": 21,
+        "par": 17.5,
+        "route": {"speed": 51, "path": [[66, 432], [66, 100], [180, 100], [180, 368], [332, 368]]},
+        "linked": [0, 3],
+        "signals": [{"at": [294, 368], "vertical": false}, {"at": [180, 100], "vertical": false}, {"at": [66, 368], "vertical": false}, {"at": [180, 368], "vertical": false}],
+        "patrols": [{"speed": 57, "start": 175, "path": [[294, -18], [294, 486]]}, {"speed": 31, "start": 153, "path": [[180, -18], [180, 486]]}, {"speed": 41, "start": 230, "path": [[66, 486], [66, 100], [378, 100]]}, {"speed": 32, "start": 197, "path": [[294, 486], [294, 368], [-18, 368]]}],
+        "solution": [[0, 2], [2, 3], [14, 0]],
+        "obstacle": {"type": "surge"},
+        "switches": 4
+      }
+    ],
+    "route": {"speed": 45, "path": [[332, 368], [66, 368], [66, 234], [180, 234], [180, 36]]},
+    "pickup": 333,
+    "linked": [1, 2],
+    "signals": [
+      {"at": [180, 368], "vertical": false},
+      {"at": [66, 234], "vertical": true},
+      {"at": [180, 234], "vertical": false}
+    ],
+    "patrols": [
+      {"path": [[180, -18], [180, 486]], "speed": 43, "start": 78},
+      {"path": [[-18, 234], [378, 234]], "speed": 47, "start": 213}
+    ],
+    "solution": [[0, 1], [8.75, 1]]
+  }
 }

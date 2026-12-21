@@ -4,6 +4,30 @@
   "clock": 20,
   "par": 15.5,
   "tip": "Watch the red arrows: a patrol turns at a crossing.",
+  "obstacle": {"type": "taxi", "at": 363},
+  "stages": [
+    {
+      "clock": 21,
+      "par": 18.5,
+      "route": {"speed": 46, "path": [[294, 36], [294, 100], [66, 100], [66, 368], [332, 368]]},
+      "linked": [0, 1],
+      "signals": [{"at": [180, 100], "vertical": true}, {"at": [66, 100], "vertical": false}, {"at": [294, 368], "vertical": true}, {"at": [180, 368], "vertical": false}],
+      "patrols": [{"speed": 50, "start": 80, "path": [[378, 234], [-18, 234]]}, {"speed": 45, "start": 471, "path": [[66, -18], [66, 486]]}],
+      "solution": [[2.75, 0], [3.25, 1], [15.75, 2]],
+      "obstacle": {"type": "taxi", "at": 359},
+      "switches": 4
+    },
+    {
+      "clock": 18,
+      "par": 15.5,
+      "route": {"speed": 49, "path": [[66, 36], [66, 368], [180, 368], [180, 234], [332, 234]]},
+      "signals": [{"at": [294, 234], "vertical": false}, {"at": [66, 234], "vertical": false}, {"at": [66, 100], "vertical": true}, {"at": [180, 234], "vertical": false}],
+      "patrols": [{"speed": 48, "start": 321, "path": [[378, 234], [-18, 234]]}, {"speed": 51, "start": 92, "path": [[294, 486], [294, -18]]}, {"speed": 52, "start": 337, "path": [[-18, 100], [378, 100]]}],
+      "solution": [[2.75, 1], [6.25, 3], [7.5, 0], [13, 0]],
+      "obstacle": {"type": "taxi", "at": 265},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 41, "path": [[332, 100], [294, 100], [294, 368], [28, 368]]},
   "signals": [
     {"at": [294, 368], "vertical": false},

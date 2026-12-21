@@ -4,7 +4,31 @@
   "clock": 23,
   "par": 18.5,
   "tip": "Set a signal before you start the run.",
+  "obstacle": {"type": "firewall", "at": 131, "control": 0, "vertical": true},
+  "stages": [
+    {
+      "clock": 16,
+      "par": 13.5,
+      "route": {"speed": 53, "path": [[28, 100], [294, 100], [294, 432]]},
+      "signals": [{"at": [180, 100], "vertical": true}, {"at": [294, 234], "vertical": true}, {"at": [294, 100], "vertical": false}, {"at": [294, 368], "vertical": true}],
+      "patrols": [{"speed": 49, "start": 123, "path": [[66, 486], [66, 100], [378, 100]]}, {"speed": 30, "start": 168, "path": [[-18, 368], [378, 368]]}],
+      "solution": [[1.75, 0], [7, 3], [9, 3]],
+      "obstacle": {"type": "firewall", "at": 333, "control": 3, "vertical": false},
+      "switches": 3
+    },
+    {
+      "clock": 21,
+      "par": 18.5,
+      "route": {"speed": 49, "path": [[294, 36], [294, 234], [66, 234], [66, 368], [332, 368]]},
+      "signals": [{"at": [294, 100], "vertical": false}, {"at": [180, 234], "vertical": false}, {"at": [66, 234], "vertical": true}, {"at": [180, 368], "vertical": false, "timer": 3}],
+      "patrols": [{"speed": 58, "start": 78, "path": [[-18, 100], [378, 100]]}, {"speed": 44, "start": 31, "path": [[180, -18], [180, 486]]}, {"speed": 55, "start": 94, "path": [[-18, 368], [378, 368]]}],
+      "solution": [[0, 0], [0, 1], [5.7, 1], [8.5, 2], [10.25, 3]],
+      "obstacle": {"type": "firewall", "at": 131, "control": 1, "vertical": true},
+      "switches": 5
+    }
+  ],
   "route": {"speed": 51, "path": [[66, 36], [66, 368], [180, 368], [180, 100], [332, 100]]},
+  "linked": [0, 3],
   "signals": [
     {"at": [294, 100], "vertical": false},
     {"at": [180, 368], "vertical": false},
@@ -17,5 +41,5 @@
     {"speed": 41, "start": 243, "path": [[66, -18], [66, 368], [378, 368]]},
     {"speed": 32, "start": 191, "path": [[294, -18], [294, 100], [-18, 100]]}
   ],
-  "solution": [[0, 2], [2, 3], [4.25, 0], [14, 0]]
+  "solution": [[0, 2], [2, 3], [14, 0]]
 }

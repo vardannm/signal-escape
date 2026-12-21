@@ -4,7 +4,32 @@
   "clock": 17,
   "par": 12,
   "tip": "A patrol drives part of your route the same way. Keep your distance.",
+  "obstacle": {"type": "ducks", "at": 379},
+  "stages": [
+    {
+      "clock": 21,
+      "par": 18.5,
+      "route": {"speed": 44, "path": [[66, 36], [66, 368], [180, 368], [180, 36]]},
+      "signals": [{"at": [66, 368], "vertical": true}, {"at": [66, 234], "vertical": false}, {"at": [180, 368], "vertical": true}, {"at": [180, 234], "vertical": false}],
+      "patrols": [{"speed": 48, "start": 95, "path": [[378, 100], [-18, 100]]}, {"speed": 46, "start": 486, "path": [[-18, 100], [294, 100], [294, 486]]}, {"speed": 55, "start": 245, "path": [[-18, 100], [378, 100]]}, {"speed": 44, "start": 237, "path": [[-18, 368], [378, 368]]}],
+      "solution": [[3.25, 1], [4.5, 0], [6.25, 0], [7.25, 2], [12, 3]],
+      "obstacle": {"type": "ducks", "at": 265},
+      "switches": 6
+    },
+    {
+      "clock": 30,
+      "par": 28.0,
+      "route": {"speed": 43, "path": [[66, 432], [66, 234], [332, 234]]},
+      "linked": [2, 3],
+      "signals": [{"at": [180, 234], "vertical": false}, {"at": [294, 234], "vertical": true}, {"at": [66, 234], "vertical": true}, {"at": [66, 368], "vertical": true}],
+      "patrols": [{"speed": 30, "start": 542, "path": [[294, -18], [294, 234], [-18, 234]]}, {"speed": 42, "start": 0, "path": [[180, 486], [180, 368], [-18, 368]]}, {"speed": 30, "start": 59, "path": [[-18, 234], [378, 234]]}],
+      "solution": [[0, 0], [2.5, 2], [10.25, 1], [13.5, 0], [19.25, 2], [21.5, 0], [22.5, 0]],
+      "obstacle": {"type": "ducks", "at": 255},
+      "switches": 7
+    }
+  ],
   "route": {"speed": 48, "path": [[66, 36], [66, 100], [180, 100], [180, 432]]},
+  "linked": [0, 2],
   "signals": [
     {"at": [180, 100], "vertical": false},
     {"at": [180, 234], "vertical": false},
@@ -14,5 +39,49 @@
     {"speed": 37, "start": 162, "path": [[378, 368], [-18, 368]]},
     {"speed": 45, "start": 85, "path": [[180, -18], [180, 486]]}
   ],
-  "solution": [[0.25, 2], [1.25, 0], [2.5, 0], [4, 1]]
+  "solution": [[0.25, 2], [1.25, 0], [4, 1]],
+  "heist": {
+    "name": "Emerald Run",
+    "difficulty": "Hard",
+    "clock": 17,
+    "par": 12,
+    "tip": "Stop at the blue light. It flips back on its own after 3s.",
+    "obstacle": {"type": "ducks", "at": 131},
+    "stages": [
+      {
+        "clock": 18,
+        "par": 15.5,
+        "route": {"speed": 53, "path": [[180, 36], [180, 234], [294, 234], [294, 368], [28, 368]]},
+        "signals": [{"at": [66, 368], "vertical": false, "timer": 3}, {"at": [180, 100], "vertical": false}, {"at": [180, 368], "vertical": true}, {"at": [294, 368], "vertical": true}],
+        "patrols": [{"speed": 39, "start": 656, "path": [[66, 486], [66, 100], [378, 100]]}, {"speed": 39, "start": 82, "path": [[-18, 100], [378, 100]]}, {"speed": 57, "start": 13, "path": [[294, 486], [294, -18]]}],
+        "solution": [[0, 1], [0, 2], [10.25, 0]],
+        "obstacle": {"type": "ducks", "at": 379},
+        "switches": 4
+      },
+      {
+        "clock": 16,
+        "par": 14.0,
+        "route": {"speed": 47, "path": [[66, 36], [66, 234], [294, 234], [294, 432]]},
+        "linked": [0, 1],
+        "signals": [{"at": [294, 368], "vertical": true}, {"at": [294, 234], "vertical": true}, {"at": [180, 234], "vertical": false, "timer": 3}, {"at": [66, 234], "vertical": false}],
+        "patrols": [{"speed": 56, "start": 295, "path": [[378, 368], [180, 368], [180, -18]]}, {"speed": 43, "start": 176, "path": [[180, 486], [180, -18]]}, {"speed": 30, "start": 96, "path": [[378, 234], [180, 234], [180, -18]]}],
+        "solution": [[2, 2], [2.5, 2], [3, 3], [7.75, 1], [8.5, 0]],
+        "obstacle": {"type": "ducks", "at": 493},
+        "switches": 5
+      }
+    ],
+    "route": {"speed": 47, "path": [[66, 36], [66, 368], [180, 368], [180, 432]]},
+    "pickup": 265,
+    "signals": [
+      {"at": [66, 234], "vertical": true, "timer": 3},
+      {"at": [66, 368], "vertical": true},
+      {"at": [180, 368], "vertical": false}
+    ],
+    "patrols": [
+      {"path": [[378, 234], [-18, 234]], "speed": 31, "start": 265},
+      {"path": [[180, -18], [180, 486]], "speed": 30, "start": 428},
+      {"path": [[-18, 368], [378, 368]], "speed": 44, "start": 327}
+    ],
+    "solution": [[0.5, 0], [3.5, 1], [5, 1]]
+  }
 }

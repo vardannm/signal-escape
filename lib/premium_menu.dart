@@ -9,7 +9,8 @@ class MainMenu extends StatefulWidget {
   State<MainMenu> createState() => _MainMenuState();
 }
 
-class _MainMenuState extends State<MainMenu> with TickerProviderStateMixin {
+class _MainMenuState extends State<MainMenu>
+    with TickerProviderStateMixin, WidgetsBindingObserver {
   SharedPreferences get prefs => widget.prefs;
   late final progress = Progress(prefs);
   late final opening = AnimationController(
@@ -17,12 +18,48 @@ class _MainMenuState extends State<MainMenu> with TickerProviderStateMixin {
     duration: Opening.duration,
     value: widget.intro ? 0 : 1,
   );
-  // Drives the light sweep on Play and the distant sirens.
+  // Drives the light sweep on Play.
   late final ambient = AnimationController(
     vsync: this,
     duration: const Duration(seconds: 7),
   );
   AudioPlayer? player;
+  AudioPlayer? music;
+  Future<void> musicUpdates = Future.value();
+  bool foreground = true;
+
+  // Keep the same playhead across screens and serialize quick mute changes.
+  void syncMusic() {
+    musicUpdates = musicUpdates
+        .then((_) async {
+          if (!mounted) return;
+          final enabled =
+              foreground &&
+              (prefs.getBool('audio') ?? true) &&
+              (prefs.getBool('music') ?? true);
+          if (!enabled) {
+            await music?.pause();
+          } else if (music == null) {
+            final track = music = AudioPlayer();
+            await track.setReleaseMode(ReleaseMode.loop);
+            await track.play(AssetSource('night-run.m4a'));
+          } else {
+            await music!.resume();
+          }
+        })
+        .catchError((Object error) {
+          debugPrint('Music unavailable: $error');
+        });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    foreground = state == AppLifecycleState.resumed;
+    if (!foreground) player?.stop();
+    syncMusic();
+  }
+
+  final cityKey = GlobalKey<_LivingCityState>();
   int lamp = 0;
   bool get reduced =>
       MediaQuery.disableAnimationsOf(context) ||
@@ -31,6 +68,8 @@ class _MainMenuState extends State<MainMenu> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    syncMusic();
     if (widget.intro) {
       opening.addListener(cue);
       opening.forward();
@@ -63,7 +102,9 @@ class _MainMenuState extends State<MainMenu> with TickerProviderStateMixin {
     if (passed == lamp) return;
     lamp = passed;
     if (prefs.getBool('vibration') ?? true) {
-      passed == 3 ? HapticFeedback.mediumImpact() : HapticFeedback.selectionClick();
+      passed == 3
+          ? HapticFeedback.mediumImpact()
+          : HapticFeedback.selectionClick();
     }
     if (passed == 3 && (prefs.getBool('audio') ?? true)) {
       try {
@@ -85,21 +126,31 @@ class _MainMenuState extends State<MainMenu> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    musicUpdates.then((_) => music?.dispose());
     opening.dispose();
     ambient.dispose();
     player?.dispose();
     super.dispose();
   }
 
-  Future<void> openGame(int index, {bool training = false}) async {
+  Future<void> openGame(
+    int index, {
+    bool training = false,
+    bool heist = false,
+  }) async {
     if (!training) progress.current = index;
     if (prefs.getBool('vibration') ?? true) HapticFeedback.lightImpact();
     await Navigator.of(context).push(
       PageRouteBuilder<void>(
         transitionDuration: Duration(milliseconds: reduced ? 0 : 260),
         reverseTransitionDuration: Duration(milliseconds: reduced ? 0 : 200),
-        pageBuilder: (_, animation, secondary) =>
-            GameScreen(prefs, training: training),
+        pageBuilder: (_, animation, secondary) => GameScreen(
+          prefs,
+          training: training,
+          startHeist: heist,
+          onAudioChanged: syncMusic,
+        ),
         transitionsBuilder: (_, animation, secondary, child) =>
             FadeTransition(opacity: animation, child: child),
       ),
@@ -118,8 +169,10 @@ class _MainMenuState extends State<MainMenu> with TickerProviderStateMixin {
   }
 
   Future<void> pick() async {
-    final index = await chooseLevel(context, progress, progress.current);
-    if (index != null && mounted) await openGame(index);
+    final choice = await chooseLevel(context, progress, progress.current);
+    if (choice != null && mounted) {
+      await openGame(choice.index, heist: choice.heist);
+    }
   }
 
   Future<void> garage() async {
@@ -163,6 +216,10 @@ class _MainMenuState extends State<MainMenu> with TickerProviderStateMixin {
               ),
               onChanged: (value) {
                 prefs.setBool(key, value);
+                if (key == 'audio' || key == 'music') {
+                  if (key == 'audio' && !value) player?.stop();
+                  syncMusic();
+                }
                 update(() {});
                 setState(motion);
                 if (key == 'vibration' && value) {
@@ -177,9 +234,17 @@ class _MainMenuState extends State<MainMenu> with TickerProviderStateMixin {
             children: [
               option(
                 Icons.volume_up_rounded,
-                'Sound effects',
-                'Signals and escape alerts',
+                'Game sound',
+                'Master sound for music and effects',
                 'audio',
+                true,
+              ),
+              const Divider(color: Colors.white12),
+              option(
+                Icons.music_note_rounded,
+                'Music',
+                'Play the Signal Escape theme when sound is on',
+                'music',
                 true,
               ),
               const Divider(color: Colors.white12),
@@ -191,10 +256,28 @@ class _MainMenuState extends State<MainMenu> with TickerProviderStateMixin {
                 true,
               ),
               const Divider(color: Colors.white12),
+              if (Progress.preview) ...[
+                option(
+                  Icons.account_balance_wallet_rounded,
+                  'Test shop',
+                  'Use a separate garage with 10,000 test coins.',
+                  'testShop',
+                  true,
+                ),
+                const Divider(color: Colors.white12),
+                option(
+                  Icons.lock_open_rounded,
+                  'Unlock all levels',
+                  'Preview every mission. Wins still count.',
+                  'allLevels',
+                  true,
+                ),
+                const Divider(color: Colors.white12),
+              ],
               option(
                 Icons.motion_photos_off_outlined,
                 'Reduce motion',
-                'Turn off the opening, rain, pulses and flashing lights',
+                'Pause menu traffic and turn off the opening, pulses and flashing lights',
                 'reduceMotion',
                 false,
               ),
@@ -231,14 +314,8 @@ class _MainMenuState extends State<MainMenu> with TickerProviderStateMixin {
             children: [
               const Icon(Icons.star_rounded, color: gold, size: 21),
               const SizedBox(width: 4),
-              Text(
-                '${progress.totalStars}',
-                style: display(19.5),
-              ),
-              Text(
-                ' / ${missions.length * 3}',
-                style: display(15, cool),
-              ),
+              Text('${progress.totalStars}', style: display(19.5)),
+              Text(' / ${missions.length * 3}', style: display(15, cool)),
             ],
           ),
           'Stars',
@@ -263,9 +340,14 @@ class _MainMenuState extends State<MainMenu> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final current = progress.current;
-    final affordable = carPaints.any(
-      (p) => !progress.owned.contains(p.id) && p.price <= progress.coins,
-    );
+    final affordable =
+        lightKits.any(
+          (kit) =>
+              !progress.lights.contains(kit.id) && kit.price <= progress.coins,
+        ) ||
+        carPaints.any(
+          (p) => !progress.owned.contains(p.id) && p.price <= progress.coins,
+        );
     final controls = _Controls(
       opening: opening,
       ambient: ambient,
@@ -279,114 +361,110 @@ class _MainMenuState extends State<MainMenu> with TickerProviderStateMixin {
       trained: progress.trained,
     );
     return Scaffold(
-      body: Listener(
-        behavior: HitTestBehavior.translucent,
-        onPointerDown: (_) => hurry(),
-        child: LayoutBuilder(
-          builder: (context, limits) {
-            final wide =
-                limits.maxWidth >= limits.maxHeight && limits.maxWidth >= 580;
-            return Stack(
-              fit: StackFit.expand,
-              children: [
-                AnimatedBuilder(
-                  animation: opening,
-                  child: _Cover(wide: wide),
-                  builder: (context, child) => Transform.scale(
-                    scale:
-                        1.12 -
-                        .12 * Opening.at(opening.value, 0, .8, Curves.easeOut),
-                    alignment: const Alignment(0, .2),
-                    child: child,
-                  ),
-                ),
-                if (!reduced)
-                  IgnorePointer(
-                    child: RepaintBoundary(
-                      child: CustomPaint(painter: _Siren(ambient)),
+      body: GestureDetector(
+        onHorizontalDragEnd: (drag) {
+          final velocity = drag.primaryVelocity ?? 0;
+          if (velocity.abs() > 180 && opening.isCompleted)
+            cityKey.currentState?.next(velocity < 0 ? 1 : -1);
+        },
+        child: Listener(
+          behavior: HitTestBehavior.translucent,
+          onPointerDown: (_) => hurry(),
+          child: LayoutBuilder(
+            builder: (context, limits) {
+              final wide =
+                  limits.maxWidth >= limits.maxHeight && limits.maxWidth >= 580;
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  AnimatedBuilder(
+                    animation: opening,
+                    child: _LivingCity(
+                      key: cityKey,
+                      initial: districtOf(current),
+                      wide: wide,
+                      paint: progress.paint,
+                      reduced: reduced,
+                    ),
+                    builder: (context, child) => Transform.scale(
+                      scale:
+                          1.12 -
+                          .12 *
+                              Opening.at(opening.value, 0, .8, Curves.easeOut),
+                      alignment: const Alignment(0, .2),
+                      child: child,
                     ),
                   ),
-                if (!reduced)
                   IgnorePointer(
-                    child: RepaintBoundary(
-                      child: FadeTransition(
-                        opacity: CurvedAnimation(
-                          parent: opening,
-                          curve: const Interval(.25, .6),
-                        ),
-                        child: const _Rain(),
+                    child: CustomPaint(
+                      painter: IntroPainter(
+                        opening,
+                        Offset(wide ? .27 : .5, wide ? .4 : .27),
                       ),
                     ),
                   ),
-                IgnorePointer(
-                  child: CustomPaint(
-                    painter: IntroPainter(
-                      opening,
-                      Offset(wide ? .27 : .5, wide ? .4 : .27),
-                    ),
-                  ),
-                ),
-                SafeArea(
-                  child: LayoutBuilder(
-                    builder: (context, area) {
-                      final h = area.maxHeight, w = area.maxWidth;
-                      final side = wide ? w * .065 : math.min(24.0, w * .06);
-                      final width = wide
-                          ? math.min(w * .41, 460.0)
-                          : math.min(w - side * 2, 460.0);
-                      return Align(
-                        alignment: wide
-                            ? Alignment.centerLeft
-                            : Alignment.topCenter,
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: side),
-                          child: SizedBox(
-                            width: width,
-                            child: SingleChildScrollView(
-                              physics: const ClampingScrollPhysics(),
-                              child: ConstrainedBox(
-                                constraints: BoxConstraints(minHeight: h),
-                                child: IntrinsicHeight(
-                                  child: Column(
-                                    children: [
-                                      const SizedBox(height: 10),
-                                      Rise(
-                                        opening,
-                                        .72,
-                                        .9,
-                                        from: const Offset(0, -18),
-                                        child: topBar(),
-                                      ),
-                                      SizedBox(
-                                        height: wide ? h * .08 : h * .045,
-                                      ),
-                                      ConstrainedBox(
-                                        constraints: BoxConstraints(
-                                          maxHeight: h * .19,
+                  SafeArea(
+                    child: LayoutBuilder(
+                      builder: (context, area) {
+                        final h = area.maxHeight, w = area.maxWidth;
+                        final side = wide ? w * .065 : math.min(24.0, w * .06);
+                        final width = wide
+                            ? math.min(w * .41, 460.0)
+                            : math.min(w - side * 2, 460.0);
+                        return Align(
+                          alignment: wide
+                              ? Alignment.centerLeft
+                              : Alignment.topCenter,
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(horizontal: side),
+                            child: SizedBox(
+                              width: width,
+                              child: SingleChildScrollView(
+                                physics: const ClampingScrollPhysics(),
+                                child: ConstrainedBox(
+                                  constraints: BoxConstraints(minHeight: h),
+                                  child: IntrinsicHeight(
+                                    child: Column(
+                                      children: [
+                                        const SizedBox(height: 10),
+                                        Rise(
+                                          opening,
+                                          .72,
+                                          .9,
+                                          from: const Offset(0, -18),
+                                          child: topBar(),
                                         ),
-                                        child: _Wordmark(opening),
-                                      ),
-                                      const Spacer(),
-                                      SizedBox(height: wide ? 12 : h * .14),
-                                      controls,
-                                      SizedBox(
-                                        height: (wide ? h * .07 : h * .035)
-                                            .clamp(12, 40),
-                                      ),
-                                    ],
+                                        SizedBox(
+                                          height: wide ? h * .08 : h * .045,
+                                        ),
+                                        ConstrainedBox(
+                                          constraints: BoxConstraints(
+                                            maxHeight: h * .19,
+                                          ),
+                                          child: _Wordmark(opening),
+                                        ),
+                                        const Spacer(),
+                                        SizedBox(height: wide ? 12 : h * .14),
+                                        controls,
+                                        SizedBox(
+                                          height: (wide ? h * .07 : h * .035)
+                                              .clamp(12, 40),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                      );
-                    },
+                        );
+                      },
+                    ),
                   ),
-                ),
-              ],
-            );
-          },
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
@@ -424,7 +502,7 @@ class _Wordmark extends StatelessWidget {
     );
     return Semantics(
       header: true,
-      label: 'Night Run',
+      label: 'Signal Escape',
       excludeSemantics: true,
       child: Shimmer(
         opening,
@@ -457,8 +535,8 @@ class _Wordmark extends StatelessWidget {
                   ),
                   const SizedBox(width: 10),
                   for (final (word, color, begin, from) in [
-                    ('NIGHT', Colors.white, .36, -420.0),
-                    ('RUN', gold, .42, 420.0),
+                    ('SIGNAL', Colors.white, .36, -420.0),
+                    ('ESCAPE', gold, .42, 420.0),
                   ])
                     slam(
                       Padding(
@@ -521,167 +599,6 @@ class _Wordmark extends StatelessWidget {
       ),
     );
   }
-}
-
-class _Cover extends StatelessWidget {
-  final bool wide;
-  const _Cover({required this.wide});
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final w = box.maxWidth, h = box.maxHeight;
-      final height = wide ? h : math.min(h * .86, w * 1.64);
-      final top = wide ? 0.0 : math.max(0.0, h * .45 - height * .59);
-      return Stack(
-        fit: StackFit.expand,
-        children: [
-          Positioned(
-            right: 0,
-            top: top,
-            width: wide ? math.min(w * .62, h * 1.13) : w,
-            height: height,
-            child: ShaderMask(
-              blendMode: BlendMode.dstIn,
-              shaderCallback: (rect) =>
-                  (wide
-                          ? const LinearGradient(
-                              colors: [
-                                Colors.transparent,
-                                Colors.white,
-                                Colors.white,
-                              ],
-                              stops: [0, .24, 1],
-                            )
-                          : LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                if (top > 0)
-                                  Colors.transparent
-                                else
-                                  Colors.white,
-                                Colors.white,
-                                Colors.white,
-                                Colors.transparent,
-                              ],
-                              stops: const [0, .14, .78, 1],
-                            ))
-                      .createShader(rect),
-              child: Image.asset(
-                'assets/night-city.png',
-                fit: BoxFit.cover,
-                alignment: const Alignment(0, .25),
-                excludeFromSemantics: true,
-              ),
-            ),
-          ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: wide
-                  ? const LinearGradient(
-                      colors: [
-                        ink,
-                        Color(0xf00b0e18),
-                        Color(0x100b0e18),
-                        Colors.transparent,
-                      ],
-                      stops: [0, .34, .57, 1],
-                    )
-                  : const LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Color(0x66030814),
-                        Colors.transparent,
-                        Colors.transparent,
-                        Color(0xd90b0e18),
-                        ink,
-                      ],
-                      stops: [0, .22, .5, .74, 1],
-                    ),
-            ),
-          ),
-        ],
-      );
-    },
-  );
-}
-
-// A patrol somewhere in the distance: red and blue glows flicker low on
-// the screen for a moment in each cycle.
-class _Siren extends CustomPainter {
-  final Animation<double> clock;
-  _Siren(this.clock) : super(repaint: clock);
-  @override
-  void paint(Canvas canvas, Size size) {
-    final t = clock.value;
-    if (t < .55 || t > .8) return;
-    final local = (t - .55) / .25;
-    final envelope = math.sin(local * math.pi);
-    final beat = (local * 8).floor().isEven;
-    final at = Offset(
-      size.width * (beat ? .12 : .88),
-      size.height * .62,
-    );
-    halo(
-      canvas,
-      at,
-      size.width * .55,
-      (beat ? danger : const Color(0xff448bff)).withValues(
-        alpha: .16 * envelope,
-      ),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_Siren old) => old.clock != clock;
-}
-
-class _Rain extends StatefulWidget {
-  const _Rain();
-  @override
-  State<_Rain> createState() => _RainState();
-}
-
-class _RainState extends State<_Rain> with SingleTickerProviderStateMixin {
-  late final clock = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 6),
-  )..repeat();
-  @override
-  void dispose() {
-    clock.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) =>
-      CustomPaint(painter: _RainPainter(clock));
-}
-
-class _RainPainter extends CustomPainter {
-  final Animation<double> clock;
-  _RainPainter(this.clock) : super(repaint: clock);
-  @override
-  void paint(Canvas canvas, Size size) {
-    final brush = Paint()..strokeWidth = .8;
-    for (var i = 0; i < 86; i++) {
-      final y =
-          ((i * .38637 + clock.value * (2 + i % 3)) % 1) * (size.height + 40) -
-          20;
-      final x = (i * .61803 % 1) * (size.width + size.height * .18) - y * .18;
-      brush.color = const Color(0xffcfdeff).withAlpha(19 + i % 5 * 7);
-      final start = Offset(x, y);
-      canvas.drawLine(
-        start,
-        start + Offset(-.18, 1) * (6 + i % 11).toDouble(),
-        brush,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_RainPainter old) => old.clock != clock;
 }
 
 class _Controls extends StatelessWidget {
@@ -870,22 +787,12 @@ class _Controls extends StatelessWidget {
               SizedBox(width: gap - 2),
               tile('GARAGE', Icons.garage_rounded, garage, dot: alert),
               SizedBox(width: gap - 2),
-              tile(
-                'TRAINING',
-                Icons.school_rounded,
-                training,
-                dot: !trained,
-              ),
+              tile('TRAINING', Icons.school_rounded, training, dot: !trained),
             ],
           ),
         ),
         SizedBox(height: small ? 16 : 24),
-        Rise(
-          opening,
-          .78,
-          .96,
-          child: _Progress(progress),
-        ),
+        Rise(opening, .78, .96, child: _Progress(progress)),
       ],
     );
   }
@@ -912,10 +819,12 @@ class _Progress extends StatelessWidget {
               margin: const EdgeInsets.only(right: 7),
             ),
             Flexible(
-              child: Text(
-                '${districtName(d)}  ·  $cleared / ${missions.length} CLEARED',
-                style: label(cool, 10),
-                overflow: TextOverflow.ellipsis,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  '${districtName(d)}  ·  $cleared / ${missions.length} CLEARED',
+                  style: label(cool, 10),
+                ),
               ),
             ),
             const SizedBox(width: 10),
@@ -929,7 +838,7 @@ class _Progress extends StatelessWidget {
                 height: 5,
                 width: 13,
                 decoration: BoxDecoration(
-                  color: progress.best(i) != null
+                  color: progress.clearedAt(i)
                       ? gold
                       : progress.unlocked(i)
                       ? const Color(0xff5a6585)
@@ -978,7 +887,8 @@ class _Sheen extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final t = clock.value / .22;
     if (t >= 1) return;
-    final x = -size.width * .3 + size.width * 1.6 * Curves.easeInOut.transform(t);
+    final x =
+        -size.width * .3 + size.width * 1.6 * Curves.easeInOut.transform(t);
     final band = Path()
       ..moveTo(x, 0)
       ..lineTo(x + 46, 0)
@@ -1047,11 +957,13 @@ Future<T?> showPanel<T>(BuildContext context, String title, Widget content) =>
       ),
     );
 
-Future<int?> chooseLevel(
+typedef MissionChoice = ({int index, bool heist});
+
+Future<MissionChoice?> chooseLevel(
   BuildContext context,
   Progress progress,
   int current,
-) => showPanel<int>(
+) => showPanel<MissionChoice>(
   context,
   'MISSIONS',
   Builder(
@@ -1059,6 +971,27 @@ Future<int?> chooseLevel(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: Row(
+            children: [
+              const Icon(Icons.diamond_rounded, color: diamond, size: 18),
+              const SizedBox(width: 6),
+              Text(
+                '${progress.heistsCleared} / ${missions.where((m) => m.heist != null).length} HEISTS',
+                style: label(diamond, 10),
+              ),
+              const Spacer(),
+              const Icon(Icons.link_rounded, color: linkedColor, size: 17),
+              const SizedBox(width: 4),
+              Text('LINKED', style: label(cool, 9)),
+              const SizedBox(width: 10),
+              const Icon(Icons.timer_outlined, color: timerColor, size: 15),
+              const SizedBox(width: 4),
+              Text('TIMED', style: label(cool, 9)),
+            ],
+          ),
+        ),
         for (int d = 0; d < districtCount; d++) ...[
           Padding(
             padding: EdgeInsets.fromLTRB(4, d == 0 ? 0 : 14, 4, 10),
@@ -1112,18 +1045,92 @@ Future<int?> chooseLevel(
               int index = d * perDistrict;
               index < math.min(missions.length, (d + 1) * perDistrict);
               index++
-            )
+            ) ...[
               _LevelRow(
                 index: index,
                 current: index == current,
                 progress: progress,
-                pick: () => Navigator.pop(sheet, index),
+                pick: () => Navigator.pop(sheet, (index: index, heist: false)),
               ),
+              if (progress.unlocked(index) && missions[index].heist != null)
+                _HeistRow(
+                  mission: missions[index].heist!,
+                  completed: progress.heistCleared(index),
+                  best: progress.heistBest(index),
+                  pick: () => Navigator.pop(sheet, (index: index, heist: true)),
+                ),
+            ],
         ],
       ],
     ),
   ),
 );
+
+class _HeistRow extends StatelessWidget {
+  final Mission mission;
+  final double? best;
+  final VoidCallback pick;
+  final bool completed;
+  const _HeistRow({
+    required this.completed,
+    required this.mission,
+    required this.best,
+    required this.pick,
+  });
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Material(
+      color: const Color(0xff132b3a),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(15),
+        side: BorderSide(color: diamond.withAlpha(85)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: pick,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Row(
+            children: [
+              Icon(
+                !completed ? Icons.diamond_outlined : Icons.diamond_rounded,
+                color: diamond,
+                size: 25,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('HEIST', style: label(diamond, 9)),
+                    const SizedBox(height: 2),
+                    Text(
+                      mission.name,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (!completed)
+                const Coins(heistPrize, plus: true, size: 13)
+              else
+                Text(
+                  best == null ? 'CLEARED' : '${best!.toStringAsFixed(1)} s',
+                  style: const TextStyle(color: diamond, fontSize: 13),
+                ),
+              const Icon(Icons.chevron_right_rounded, color: diamond, size: 20),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
 
 // Scrolls the current mission into view when the list opens.
 class _Reveal extends StatefulWidget {
@@ -1171,9 +1178,7 @@ class _LevelRow extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: BorderSide(
-              color: current ? gold : const Color(0xff30394f),
-            ),
+            side: BorderSide(color: current ? gold : const Color(0xff30394f)),
           ),
           child: InkWell(
             onTap: open ? pick : null,
@@ -1204,9 +1209,33 @@ class _LevelRow extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         open
-                            ? Text(
-                                m.difficulty.toUpperCase(),
-                                style: label(rank(m), 10),
+                            ? FittedBox(
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      m.difficulty.toUpperCase(),
+                                      style: label(rank(m), 10),
+                                    ),
+                                    if (m.linked.isNotEmpty)
+                                      const Padding(
+                                        padding: EdgeInsets.only(left: 4),
+                                        child: Icon(
+                                          Icons.link_rounded,
+                                          color: linkedColor,
+                                          size: 15,
+                                        ),
+                                      ),
+                                    if (m.timers.isNotEmpty)
+                                      const Padding(
+                                        padding: EdgeInsets.only(left: 4),
+                                        child: Icon(
+                                          Icons.timer_outlined,
+                                          color: timerColor,
+                                          size: 14,
+                                        ),
+                                      ),
+                                  ],
+                                ),
                               )
                             : Text(
                                 'Escape mission ${number(index)} to unlock',
@@ -1228,7 +1257,7 @@ class _LevelRow extends StatelessWidget {
                         const SizedBox(height: 3),
                         Text(
                           best == null
-                              ? 'Par ${m.par.toStringAsFixed(1)} s'
+                              ? 'Par ${m.totalPar.toStringAsFixed(1)} s'
                               : '${best.toStringAsFixed(1)} s',
                           style: TextStyle(
                             fontSize: 12,
@@ -1267,11 +1296,11 @@ class _RoutePreview extends CustomPainter {
       (size.height - 6) / board.height,
     );
     final road = stroke(const Color(0xff353f59), 18);
-    for (final x in [66.0, 180.0, 294.0]) {
-      canvas.drawLine(Offset(x, 0), Offset(x, 468), road);
-    }
-    for (final y in [100.0, 234.0, 368.0]) {
-      canvas.drawLine(Offset(0, y), Offset(360, y), road);
+    for (final line in [
+      mission.path,
+      for (final p in mission.patrols) p.road,
+    ]) {
+      canvas.drawPath(Path()..addPolygon(line.nodes, false), road);
     }
     if (!open) return;
     for (final p in mission.patrols) {

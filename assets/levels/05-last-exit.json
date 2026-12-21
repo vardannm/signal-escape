@@ -4,6 +4,29 @@
   "clock": 26,
   "par": 21,
   "tip": "Keep the patrols moving. A cruiser waiting at red can still spot you.",
+  "obstacle": {"type": "works", "at": 457},
+  "stages": [
+    {
+      "clock": 22,
+      "par": 18.5,
+      "route": {"speed": 49, "path": [[294, 432], [294, 234], [66, 234], [66, 100], [332, 100]]},
+      "signals": [{"at": [294, 368], "vertical": false}, {"at": [180, 234], "vertical": false}, {"at": [66, 234], "vertical": true}, {"at": [180, 100], "vertical": false, "timer": 3}],
+      "patrols": [{"speed": 58, "start": 102, "path": [[-18, 368], [378, 368]]}, {"speed": 44, "start": 38, "path": [[180, 486], [180, -18]]}, {"speed": 55, "start": 70, "path": [[-18, 100], [378, 100]]}],
+      "solution": [[0, 0], [0, 1], [5.7, 1], [8.5, 2], [10.25, 3]],
+      "obstacle": {"type": "works", "at": 255},
+      "switches": 6
+    },
+    {
+      "clock": 20,
+      "par": 16.5,
+      "route": {"speed": 46, "path": [[180, 36], [180, 234], [66, 234], [66, 368], [332, 368]]},
+      "signals": [{"at": [294, 368], "vertical": false}, {"at": [180, 234], "vertical": false}, {"at": [66, 368], "vertical": true, "timer": 3}, {"at": [180, 100], "vertical": true}],
+      "patrols": [{"speed": 36, "start": 313, "path": [[-18, 100], [378, 100]]}, {"speed": 51, "start": 350, "path": [[294, -18], [294, 486]]}, {"speed": 52, "start": 10, "path": [[-18, 368], [378, 368]]}],
+      "solution": [[3, 1], [5, 2], [11.75, 0], [13.5, 0]],
+      "obstacle": {"type": "works", "at": 617},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 54, "path": [[28, 368], [294, 368], [294, 234], [66, 234], [66, 100], [332, 100]]},
   "signals": [
     {"at": [180, 368], "vertical": false},

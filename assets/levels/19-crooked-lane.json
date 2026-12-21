@@ -4,6 +4,19 @@
   "clock": 17,
   "par": 13,
   "tip": "Watch the red arrows: a patrol turns at a crossing.",
+  "obstacle": {"type": "gate", "at": 333},
+  "stages": [
+    {
+      "clock": 16,
+      "par": 13.0,
+      "route": {"speed": 40, "path": [[28, 100], [180, 100], [180, 432]]},
+      "signals": [{"at": [180, 234], "vertical": false}, {"at": [180, 368], "vertical": true}, {"at": [180, 100], "vertical": true}],
+      "patrols": [{"speed": 48, "start": 265, "path": [[-18, 368], [378, 368]]}, {"speed": 35, "start": 19, "path": [[-18, 368], [378, 368]]}, {"speed": 51, "start": 160, "path": [[378, 368], [-18, 368]]}],
+      "solution": [[0, 0], [2.5, 2], [4.25, 1], [7.5, 1]],
+      "obstacle": {"type": "gate", "at": 95},
+      "switches": 5
+    }
+  ],
   "route": {"speed": 53, "path": [[332, 100], [66, 100], [66, 432]]},
   "signals": [
     {"at": [180, 100], "vertical": true},

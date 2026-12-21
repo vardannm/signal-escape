@@ -4,15 +4,38 @@
   "clock": 22,
   "par": 17.5,
   "tip": "A patrol drives part of your route the same way. Keep your distance.",
+  "obstacle": {"type": "scanner", "at": 389, "offset": 2.75},
+  "stages": [
+    {
+      "clock": 17,
+      "par": 14.5,
+      "route": {"speed": 54, "path": [[180, 36], [180, 234], [66, 234], [66, 368], [332, 368]]},
+      "signals": [{"at": [294, 368], "vertical": true}, {"at": [180, 234], "vertical": true}, {"at": [66, 234], "vertical": false, "timer": 3}, {"at": [180, 100], "vertical": false}],
+      "patrols": [{"speed": 46, "start": 150, "path": [[66, 486], [66, -18]]}, {"speed": 39, "start": 0, "path": [[180, 486], [180, -18]]}],
+      "solution": [[0, 0], [0, 3], [2.25, 2]],
+      "obstacle": {"type": "scanner", "at": 255, "offset": 2.0},
+      "switches": 4
+    },
+    {
+      "clock": 17,
+      "par": 14.5,
+      "route": {"speed": 41, "path": [[332, 368], [294, 368], [294, 100], [28, 100]]},
+      "signals": [{"at": [294, 100], "vertical": false}, {"at": [180, 100], "vertical": false}, {"at": [66, 100], "vertical": true}, {"at": [294, 234], "vertical": true}],
+      "patrols": [{"speed": 43, "start": 124, "path": [[180, 486], [180, -18]]}, {"speed": 46, "start": 257, "path": [[180, -18], [180, 486]]}, {"speed": 41, "start": 336, "path": [[378, 368], [294, 368], [294, -18]]}],
+      "solution": [[1.25, 0], [7.75, 1], [8.5, 1], [11.75, 2]],
+      "obstacle": {"type": "scanner", "at": 477, "offset": 3.0},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 48, "path": [[180, 432], [180, 100], [294, 100], [294, 432]]},
   "signals": [
     {"at": [180, 234], "vertical": true},
-    {"at": [294, 368], "vertical": true}
+    {"at": [294, 368], "vertical": true, "timer": 3}
   ],
   "patrols": [
     {"speed": 43, "start": 39, "path": [[294, -18], [294, 486]]},
     {"speed": 31, "start": 315, "path": [[-18, 368], [378, 368]]},
     {"speed": 55, "start": 79, "path": [[378, 234], [-18, 234]]}
   ],
-  "solution": [[1.5, 0], [3, 0], [9.5, 1], [13.75, 1]]
+  "solution": [[1.5, 0], [3, 0], [9.5, 1]]
 }

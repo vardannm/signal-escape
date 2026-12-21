@@ -4,6 +4,7 @@
   "clock": 23,
   "par": 17,
   "tip": "Let the patrol pass, then tap the signal to open your lane.",
+  "obstacle": {"type": "works", "at": 131},
   "route": {"speed": 40, "path": [[66, 432], [66, 234], [294, 234], [294, 36]]},
   "signals": [
     {"at": [180, 234], "vertical": true}
@@ -11,5 +12,23 @@
   "patrols": [
     {"speed": 28, "start": 96, "path": [[180, -18], [180, 486]]}
   ],
-  "solution": [[8, 0]]
+  "solution": [[8, 0]],
+  "heist": {
+    "name": "Glass Vault",
+    "difficulty": "Easy",
+    "clock": 22,
+    "par": 17,
+    "tip": "Let the patrol through the top light. Tap GRAB in the cyan zone.",
+    "obstacle": {"type": "works", "at": 503},
+    "route": {"speed": 40, "path": [[66, 432], [66, 100], [294, 100], [294, 36]]},
+    "pickup": 265,
+    "signals": [
+      {"at": [180, 100], "vertical": false},
+      {"at": [294, 100], "vertical": false}
+    ],
+    "patrols": [
+      {"path": [[180, 486], [180, -18]], "speed": 38, "start": 280}
+    ],
+    "solution": [[4, 0], [9.5, 0]]
+  }
 }

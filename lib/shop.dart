@@ -56,6 +56,7 @@ Future<void> openGarage(BuildContext context, Progress p) => showPanel<void>(
       );
 
       final equipped = p.paint;
+      final kit = p.kit;
       return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -73,11 +74,17 @@ Future<void> openGarage(BuildContext context, Progress p) => showPanel<void>(
               children: [
                 Coins(p.coins, size: 20),
                 const Spacer(),
-                const Flexible(
+                Flexible(
                   child: Text(
-                    'Earn coins by escaping.\nNew stars pay extra.',
+                    p.testShop
+                        ? 'Test coins only.\nWins pay your regular balance.'
+                        : 'Earn coins by escaping.\nNew stars pay extra.',
                     textAlign: TextAlign.right,
-                    style: TextStyle(color: cool, fontSize: 12, height: 1.3),
+                    style: const TextStyle(
+                      color: cool,
+                      fontSize: 12,
+                      height: 1.3,
+                    ),
                   ),
                 ),
               ],
@@ -160,7 +167,85 @@ Future<void> openGarage(BuildContext context, Progress p) => showPanel<void>(
                 ),
             ],
           ),
-          heading('GADGETS', 'Arm one beside Start Run'),
+          heading('NEON TRAILS', 'Permanent · works with any paint'),
+          GridView.count(
+            crossAxisCount: 3,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisSpacing: 10,
+            mainAxisExtent: 158,
+            children: [
+              for (final k in lightKits)
+                Builder(
+                  builder: (context) {
+                    final own = p.lights.contains(k.id);
+                    final active = kit == k;
+                    void select() => done(p.selectKit(k));
+                    return Material(
+                      color: panel,
+                      clipBehavior: Clip.antiAlias,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        side: BorderSide(
+                          color: active ? k.glow : const Color(0xff30394f),
+                        ),
+                      ),
+                      child: InkWell(
+                        onTap: own ? select : null,
+                        child: Padding(
+                          padding: const EdgeInsets.all(6),
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: CustomPaint(
+                                  size: Size.infinite,
+                                  painter: CarPreview(equipped, k),
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              FittedBox(
+                                child: Text(
+                                  k.name,
+                                  style: TextStyle(
+                                    color: k.glow,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 13,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                height: 46,
+                                child: Center(
+                                  child: own
+                                      ? FittedBox(
+                                          child: Text(
+                                            active ? 'REMOVE' : 'EQUIP',
+                                            style: label(
+                                              active ? mint : cool,
+                                              10,
+                                            ),
+                                          ),
+                                        )
+                                      : Semantics(
+                                          container: true,
+                                          label: 'Buy ${k.name}',
+                                          child: priceTag(
+                                            k.price,
+                                            p.coins >= k.price ? select : null,
+                                          ),
+                                        ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+            ],
+          ),
+          heading('GADGETS', 'Arm before starting a run'),
           for (final g in gadgets)
             Container(
               margin: const EdgeInsets.only(bottom: 10),
@@ -247,7 +332,8 @@ Future<void> openGarage(BuildContext context, Progress p) => showPanel<void>(
 // A paint job shown on a short stretch of night road.
 class CarPreview extends CustomPainter {
   final CarPaint job;
-  const CarPreview(this.job);
+  final LightKit? kit;
+  const CarPreview(this.job, [this.kit]);
   @override
   void paint(Canvas canvas, Size size) {
     final r = Offset.zero & size;
@@ -261,23 +347,29 @@ class CarPreview extends CustomPainter {
         fill(const Color(0xff596078)),
       );
     }
-    final scale = math.min(size.width / 34, size.height / 62);
+    final scale = math.min(
+      size.width / 34,
+      size.height / (kit == null ? 62 : 94),
+    );
     canvas.save();
-    canvas.translate(size.width / 2, size.height / 2 + 6 * scale);
+    canvas.translate(
+      size.width / 2,
+      size.height / 2 + (kit == null ? 6 : -13) * scale,
+    );
     canvas.scale(scale);
     halo(canvas, Offset.zero, 30, job.body.withAlpha(80));
-    paintCar(
-      canvas,
-      Offset.zero,
-      -math.pi / 2,
-      false,
-      0,
-      job.body,
-      job.trim,
-    );
+    if (kit != null) {
+      paintLights(
+        canvas,
+        kit!,
+        RouteLine([const Offset(0, 60), Offset.zero], 1),
+        60,
+      );
+    }
+    paintCar(canvas, Offset.zero, -math.pi / 2, false, 0, job.body, job.trim);
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(CarPreview old) => old.job != job;
+  bool shouldRepaint(CarPreview old) => old.job != job || old.kit != kit;
 }

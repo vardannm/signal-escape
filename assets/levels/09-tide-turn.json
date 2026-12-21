@@ -4,14 +4,27 @@
   "clock": 17,
   "par": 12.5,
   "tip": "A patrol swings off the west street and across your path. Watch where it turns.",
+  "obstacle": {"type": "bridge", "at": 265, "offset": 4.0},
+  "stages": [
+    {
+      "clock": 19,
+      "par": 15.5,
+      "route": {"speed": 42, "path": [[28, 100], [66, 100], [66, 234], [294, 234], [294, 432]]},
+      "signals": [{"at": [180, 234], "vertical": true}, {"at": [66, 234], "vertical": false}, {"at": [294, 234], "vertical": true}, {"at": [294, 368], "vertical": true, "timer": 3}],
+      "patrols": [{"speed": 51, "start": 239, "path": [[378, 368], [-18, 368]]}, {"speed": 55, "start": 281, "path": [[-18, 234], [294, 234], [294, 486]]}, {"speed": 52, "start": 183, "path": [[294, -18], [294, 486]]}],
+      "solution": [[0, 0], [2.75, 1], [8.25, 2], [9, 3]],
+      "obstacle": {"type": "bridge", "at": 467, "offset": 0.25},
+      "switches": 5
+    }
+  ],
   "route": {"speed": 44, "path": [[180, 432], [180, 100], [332, 100]]},
   "signals": [
-    {"at": [294, 100], "vertical": false},
+    {"at": [294, 100], "vertical": false, "timer": 3},
     {"at": [180, 234], "vertical": true}
   ],
   "patrols": [
     {"speed": 52, "start": 315, "path": [[294, -18], [294, 486]]},
     {"speed": 54, "start": 264, "path": [[66, 486], [66, 234], [378, 234]]}
   ],
-  "solution": [[2.25, 1], [3.25, 1], [6, 0], [8.75, 0]]
+  "solution": [[2.25, 1], [3.25, 1], [6, 0]]
 }

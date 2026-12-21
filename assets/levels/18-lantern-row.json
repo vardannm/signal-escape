@@ -4,7 +4,22 @@
   "clock": 21,
   "par": 16.5,
   "tip": "A patrol drives part of your route the same way. Keep your distance.",
+  "obstacle": {"type": "gate", "at": 343},
+  "stages": [
+    {
+      "clock": 31,
+      "par": 28.0,
+      "route": {"speed": 43, "path": [[294, 36], [294, 234], [28, 234]]},
+      "linked": [2, 3],
+      "signals": [{"at": [180, 234], "vertical": false}, {"at": [66, 234], "vertical": true}, {"at": [294, 234], "vertical": true}, {"at": [294, 100], "vertical": true}],
+      "patrols": [{"speed": 30, "start": 552, "path": [[66, 486], [66, 234], [378, 234]]}, {"speed": 42, "start": 0, "path": [[180, -18], [180, 100], [378, 100]]}, {"speed": 30, "start": 39, "path": [[378, 234], [-18, 234]]}],
+      "solution": [[0, 0], [2.5, 2], [10.25, 1], [13.5, 0], [19.25, 2], [21.5, 0], [22.5, 0]],
+      "obstacle": {"type": "gate", "at": 131},
+      "switches": 8
+    }
+  ],
   "route": {"speed": 40, "path": [[332, 100], [180, 100], [180, 234], [294, 234], [294, 432]]},
+  "linked": [0, 2],
   "signals": [
     {"at": [294, 368], "vertical": true},
     {"at": [180, 234], "vertical": true},
@@ -15,5 +30,5 @@
     {"speed": 51, "start": 309, "path": [[-18, 234], [180, 234], [180, 368], [378, 368]]},
     {"speed": 50, "start": 288, "path": [[378, 100], [-18, 100]]}
   ],
-  "solution": [[0, 2], [2.75, 0], [12, 0]]
+  "solution": [[0, 2], [12, 0]]
 }

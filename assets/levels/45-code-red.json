@@ -4,7 +4,32 @@
   "clock": 29,
   "par": 24.5,
   "tip": "Watch the red arrows: a patrol turns at a crossing.",
+  "obstacle": {"type": "spikes", "at": 379},
+  "stages": [
+    {
+      "clock": 19,
+      "par": 16.5,
+      "route": {"speed": 52, "path": [[294, 36], [294, 100], [66, 100], [66, 368], [332, 368]]},
+      "linked": [2, 3],
+      "signals": [{"at": [180, 368], "vertical": false}, {"at": [66, 234], "vertical": true}, {"at": [180, 100], "vertical": true}, {"at": [294, 100], "vertical": false}, {"at": [294, 234], "vertical": false}],
+      "patrols": [{"speed": 47, "start": 527, "path": [[294, 486], [294, 234], [-18, 234]]}, {"speed": 50, "start": 183, "path": [[378, 234], [-18, 234]]}],
+      "solution": [[0.25, 3], [5.5, 1], [7, 1]],
+      "obstacle": {"type": "spikes", "at": 121},
+      "switches": 3
+    },
+    {
+      "clock": 17,
+      "par": 14.5,
+      "route": {"speed": 41, "path": [[28, 368], [66, 368], [66, 100], [332, 100]]},
+      "signals": [{"at": [66, 100], "vertical": false}, {"at": [180, 100], "vertical": false}, {"at": [294, 100], "vertical": true}, {"at": [66, 234], "vertical": true}],
+      "patrols": [{"speed": 43, "start": 108, "path": [[180, 486], [180, -18]]}, {"speed": 46, "start": 241, "path": [[180, -18], [180, 486]]}, {"speed": 41, "start": 332, "path": [[-18, 368], [66, 368], [66, -18]]}],
+      "solution": [[1.25, 0], [7.75, 1], [8.5, 1], [11.75, 2]],
+      "obstacle": {"type": "spikes", "at": 105},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 40, "path": [[180, 36], [180, 100], [294, 100], [294, 432]]},
+  "linked": [0, 1],
   "signals": [
     {"at": [294, 234], "vertical": false},
     {"at": [294, 368], "vertical": false},
@@ -16,5 +41,5 @@
     {"speed": 50, "start": 11, "path": [[-18, 234], [378, 234]]},
     {"speed": 34, "start": 179, "path": [[294, -18], [294, 486]]}
   ],
-  "solution": [[8.25, 1], [10.25, 2], [13.5, 3], [14, 0]]
+  "solution": [[10.25, 2], [13.5, 3], [14, 0]]
 }

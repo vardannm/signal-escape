@@ -1,5 +1,7 @@
 import 'dart:io';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show CustomPaint;
+import 'package:night_run/city.dart' show District, RiverTraffic;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:night_run/engine.dart';
 import 'package:night_run/main.dart';
@@ -29,6 +31,194 @@ void main() {
     await tester.pump(Duration(milliseconds: ms));
   }
 
+  testWidgets(
+    'The live Signal Escape menu tours districts without changing the mission',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      SharedPreferences.setMockInitialValues({
+        'audio': false,
+        'trained': true,
+        'mission': 25,
+        'best24': 16.0,
+      });
+      final prefs = await SharedPreferences.getInstance();
+      await tester.pumpWidget(SignalEscape(prefs, intro: false));
+      expect(find.text('SIGNAL'), findsOneWidget);
+      expect(find.text('ESCAPE'), findsOneWidget);
+      int visibleDistrict() =>
+          tester
+              .widgetList<CustomPaint>(find.byType(CustomPaint))
+              .map((item) => item.painter)
+              .whereType<District>()
+              .single
+              .index ~/
+          perDistrict;
+      expect(visibleDistrict(), 5);
+      for (int i = 0; i < 145; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(visibleDistrict(), 6);
+      await tester.flingFrom(const Offset(60, 345), const Offset(240, 0), 800);
+      await settle(tester, 900);
+      expect(visibleDistrict(), 5);
+      await tester.tap(find.byTooltip('Settings'));
+      await settle(tester);
+      await tester.ensureVisible(find.text('Reduce motion'));
+      await tester.tap(find.text('Reduce motion'));
+      await tester.pump();
+      await tester.tap(find.byTooltip('Close'));
+      await settle(tester);
+      for (int i = 0; i < 145; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(visibleDistrict(), 5);
+      await tester.flingFrom(
+        const Offset(325, 345),
+        const Offset(-240, 0),
+        800,
+      );
+      await settle(tester);
+      expect(visibleDistrict(), 6);
+      expect(prefs.getInt('mission'), 25);
+      await tester.tap(find.text('PLAY'));
+      await settle(tester);
+      expect(find.text('GREENWAY'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  for (final reduced in [false, true]) {
+    testWidgets('River traffic follows Reduce Motion ($reduced) and pause', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(390, 760);
+      tester.view.devicePixelRatio = 1;
+      SharedPreferences.setMockInitialValues({
+        'trained': true,
+        'audio': false,
+        'mission': 45,
+        'best44': 12.0,
+        'reduceMotion': reduced,
+      });
+      final prefs = await SharedPreferences.getInstance();
+      await tester.pumpWidget(SignalEscape(prefs, intro: false));
+      await tester.tap(find.text('PLAY'));
+      await settle(tester);
+      double riverTime() => tester
+          .widgetList<CustomPaint>(find.byType(CustomPaint))
+          .map((widget) => widget.painter)
+          .whereType<RiverTraffic>()
+          .single
+          .time;
+      final before = riverTime();
+      await tester.pump(const Duration(milliseconds: 90));
+      expect(riverTime(), reduced ? equals(before) : greaterThan(before));
+      await tester.tap(find.text('START RUN'));
+      await tester.pump();
+      await tester.tap(find.text('PAUSE'));
+      await tester.pump();
+      final stopped = riverTime();
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(riverTime(), stopped);
+    });
+  }
+
+  testWidgets('The Grid saves one result after all three streets', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    SharedPreferences.setMockInitialValues({
+      'trained': true,
+      'audio': false,
+      'mission': 45,
+      'best44': 12.0,
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(SignalEscape(prefs, intro: false));
+    await tester.tap(find.text('PLAY'));
+    await settle(tester);
+    final m = missions[45];
+    for (final street in [m, ...m.stages]) {
+      final index = street.stageIndex;
+      expect(find.text('STAGE ${index + 1}/3'), findsOneWidget);
+      expect(prefs.getDouble('chase.best45'), isNull);
+      if (index > 0) {
+        await tester.tap(find.bySemanticsLabel(RegExp('Signal 1,')));
+        await tester.pump();
+        await tester.tap(find.byTooltip('Reset signals'));
+        await tester.pump();
+        expect(
+          find.text('${street.switchLimit} SWITCHES LEFT'),
+          findsOneWidget,
+        );
+      }
+      await tester.tap(
+        find.text(index == 0 ? 'START RUN' : 'DRIVE STAGE ${index + 1}'),
+      );
+      await tester.pump();
+      int ms = 0;
+      Future<void> advance(int until) async {
+        while (ms < until) {
+          final step = (until - ms).clamp(1, 100);
+          await tester.pump(Duration(milliseconds: step));
+          ms += step;
+        }
+      }
+
+      for (final (at, id) in street.solution) {
+        await advance((at * 1000).round());
+        await tester.tap(find.bySemanticsLabel(RegExp('Signal ${id + 1},')));
+        await tester.pump();
+      }
+      await advance(street.seconds * 1000);
+    }
+    expect(prefs.getDouble('chase.best45'), inInclusiveRange(40, 46));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'The Old Quarter guide freezes the clock and the gate action keeps the map still',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1;
+      SharedPreferences.setMockInitialValues({
+        'trained': true,
+        'audio': false,
+        'mission': 15,
+        'best14': 12.0,
+      });
+      final prefs = await SharedPreferences.getInstance();
+      await tester.pumpWidget(SignalEscape(prefs, intro: false));
+      await tester.tap(find.text('PLAY'));
+      await settle(tester);
+      await tester.tap(find.text('HEIST +100'));
+      await tester.pump();
+      final light = find.bySemanticsLabel(RegExp('Signal 1,'));
+      final point = tester.getCenter(light);
+      await tester.tap(find.text('START RUN'));
+      await tester.pump();
+      expect(tester.getCenter(light), point);
+      expect(find.text('OPEN GATE'), findsOneWidget);
+      await tester.tap(find.text('City gate'));
+      await settle(tester);
+      expect(find.text(Hazard.gate.hint), findsOneWidget);
+      for (int i = 0; i < 14; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('00:20'), findsOneWidget);
+      await tester.tap(find.byTooltip('Close'));
+      await settle(tester);
+      await tester.tap(find.text('OPEN GATE'));
+      await tester.pump();
+      expect(find.text('OPEN GATE'), findsNothing);
+      expect(find.textContaining('Gate open'), findsOneWidget);
+      expect(tester.getCenter(light), point);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('The opening plays, and a tap hurries it to the menu', (
     tester,
   ) async {
@@ -36,7 +226,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     SharedPreferences.setMockInitialValues({'audio': false, 'offered': true});
     final prefs = await SharedPreferences.getInstance();
-    await tester.pumpWidget(NightRun(prefs));
+    await tester.pumpWidget(SignalEscape(prefs));
     await tester.pump(const Duration(milliseconds: 900));
     // Mid-opening the menu cannot be pressed yet.
     await tester.tap(find.text('PLAY'), warnIfMissed: false);
@@ -58,17 +248,27 @@ void main() {
     tester.view.devicePixelRatio = 1;
     SharedPreferences.setMockInitialValues({'best0': 18.4, 'trained': true});
     final prefs = await SharedPreferences.getInstance();
-    await tester.pumpWidget(NightRun(prefs, intro: false));
+    await tester.pumpWidget(SignalEscape(prefs, intro: false));
     Future<void> press(String text) async {
       await tester.tap(find.text(text));
       await settle(tester);
     }
 
-    expect(find.textContaining('1 / ${missions.length} CLEARED'), findsOneWidget);
+    expect(
+      find.textContaining('1 / ${missions.length} CLEARED'),
+      findsOneWidget,
+    );
     await tester.tap(find.byTooltip('Settings'));
     await settle(tester);
-    await press('Sound effects');
+    await press('Music');
+    expect(prefs.getBool('music'), false);
+    await press('Game sound');
     await press('Vibration');
+    if (Progress.preview) {
+      await press('Test shop');
+      expect(prefs.getBool('testShop'), false);
+      await press('Unlock all levels');
+    }
     await press('Reduce motion');
     expect(prefs.getBool('audio'), false);
     expect(prefs.getBool('vibration'), false);
@@ -100,12 +300,9 @@ void main() {
     ) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
-      SharedPreferences.setMockInitialValues({
-        'audio': false,
-        'trained': true,
-      });
+      SharedPreferences.setMockInitialValues({'audio': false, 'trained': true});
       final prefs = await SharedPreferences.getInstance();
-      await tester.pumpWidget(NightRun(prefs, intro: false));
+      await tester.pumpWidget(SignalEscape(prefs, intro: false));
       await tester.tap(find.text('PLAY'));
       await settle(tester, 400);
       await tester.tap(find.text('START RUN'));
@@ -139,6 +336,89 @@ void main() {
     });
   }
 
+  testWidgets('Miss, retry and deliver the Glass Vault diamond', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    SharedPreferences.setMockInitialValues({
+      'trained': true,
+      'audio': false,
+      'reduceMotion': true,
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(SignalEscape(prefs, intro: false));
+    await tester.tap(find.text('PLAY'));
+    await settle(tester);
+    await tester.tap(find.text('HEIST +100'));
+    await tester.pump();
+    expect(find.text('GLASS VAULT'), findsOneWidget);
+    Future<void> drive(int frames) async {
+      for (var i = 0; i < frames; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    await tester.tap(find.text('START RUN'));
+    await tester.pump();
+    await drive(82);
+    expect(find.text('MISSED PICKUP'), findsOneWidget);
+    expect(prefs.getInt('coins'), isNull);
+    await tester.tap(find.text('RETRY'));
+    await tester.pump();
+    expect(find.text('GLASS VAULT'), findsOneWidget);
+    await tester.tap(find.text('START RUN'));
+    await tester.pump();
+    await drive(40);
+    await tester.tap(find.bySemanticsLabel('Signal 1, horizontal green'));
+    await drive(25);
+    expect(find.text('GRAB NOW'), findsOneWidget);
+    await tester.tap(find.text('GRAB'));
+    await tester.pump();
+    expect(find.text('DIAMOND SECURED'), findsOneWidget);
+    await drive(30);
+    await tester.tap(find.bySemanticsLabel('Signal 1, vertical green'));
+    await drive(70);
+    expect(find.text('HEIST COMPLETE'), findsOneWidget);
+    expect(prefs.getDouble('heistBest0'), isNotNull);
+    expect(prefs.getDouble('best0'), isNull);
+    expect(prefs.getInt('coins'), greaterThanOrEqualTo(heistPrize));
+    await tester.tap(find.text('PLAY ESCAPE'));
+    await tester.pump();
+    expect(find.text('FIRST SHIFT'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Pick a heist directly from the menu and from a mission', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    SharedPreferences.setMockInitialValues({
+      'audio': false,
+      'trained': true,
+      'heistBest0': 16.1,
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(SignalEscape(prefs, intro: false));
+    await tester.tap(find.text('MISSIONS'));
+    await settle(tester);
+    expect(find.text('1 / 10 HEISTS'), findsOneWidget);
+    expect(find.text('16.1 s'), findsOneWidget);
+    await tester.tap(find.text('Glass Vault'));
+    await settle(tester);
+    expect(find.text('GLASS VAULT'), findsOneWidget);
+    await tester.tap(find.text('ESCAPE'));
+    await tester.pump();
+    expect(find.text('FIRST SHIFT'), findsOneWidget);
+    await tester.tap(find.byTooltip('Missions'));
+    await settle(tester);
+    await tester.tap(find.text('Glass Vault'));
+    await settle(tester);
+    expect(find.text('GLASS VAULT'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('A new player trains first and earns the training prize', (
     tester,
   ) async {
@@ -146,7 +426,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     SharedPreferences.setMockInitialValues({'audio': false});
     final prefs = await SharedPreferences.getInstance();
-    await tester.pumpWidget(NightRun(prefs, intro: false));
+    await tester.pumpWidget(SignalEscape(prefs, intro: false));
     await tester.tap(find.text('PLAY'));
     await settle(tester, 400);
     expect(find.text('LESSON 1 / 4'), findsOneWidget);
@@ -204,9 +484,10 @@ void main() {
       'audio': false,
       'trained': true,
       'coins': 500,
+      'testShop': false,
     });
     final prefs = await SharedPreferences.getInstance();
-    await tester.pumpWidget(NightRun(prefs, intro: false));
+    await tester.pumpWidget(SignalEscape(prefs, intro: false));
     await tester.tap(find.text('GARAGE'));
     await settle(tester);
     expect(find.text('EQUIPPED'), findsOneWidget);
@@ -214,16 +495,25 @@ void main() {
     await tester.pump();
     expect(prefs.getString('paint'), 'crimson');
     expect(prefs.getInt('coins'), 300);
+    await tester.ensureVisible(find.text('75'));
+    await tester.tap(find.text('75'));
+    await tester.pump();
+    expect(prefs.getString('kit'), 'ice');
+    await tester.ensureVisible(find.bySemanticsLabel('Buy Slow Motion'));
+    await tester.tap(find.bySemanticsLabel('Buy Slow Motion'));
+    await tester.pump();
     await tester.ensureVisible(find.bySemanticsLabel('Buy Overtime'));
     await tester.tap(find.bySemanticsLabel('Buy Overtime'));
     await tester.pump();
     expect(prefs.getInt('gadget.overtime'), 1);
-    expect(prefs.getInt('coins'), 240);
+    expect(prefs.getInt('coins'), 120);
+    await tester.ensureVisible(find.byTooltip('Close'));
     await tester.tap(find.byTooltip('Close'));
     await settle(tester);
     await tester.tap(find.text('PLAY'));
     await settle(tester);
     expect(find.text('00:23'), findsOneWidget);
+    await tester.tap(find.byTooltip('Arm Slow Motion'));
     await tester.tap(find.byTooltip('Arm Overtime'));
     await tester.pump();
     await tester.tap(find.text('START RUN'));
@@ -231,6 +521,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('00:28'), findsOneWidget);
     expect(prefs.getInt('gadget.overtime'), 0);
+    expect(prefs.getInt('gadget.focus'), 0);
     expect(tester.takeException(), isNull);
   });
 }

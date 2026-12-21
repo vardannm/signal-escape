@@ -3,8 +3,32 @@
   "difficulty": "Master",
   "clock": 33,
   "par": 28.5,
-  "tip": "Set a signal before you start the run.",
+  "tip": "Use the purple pair to hold a patrol on the right.",
+  "obstacle": {"type": "firewall", "at": 131, "control": 2, "vertical": false},
+  "stages": [
+    {
+      "clock": 17,
+      "par": 15.0,
+      "route": {"speed": 53, "path": [[66, 36], [66, 234], [180, 234], [180, 368], [332, 368]]},
+      "signals": [{"at": [66, 100], "vertical": false}, {"at": [294, 368], "vertical": false}, {"at": [180, 368], "vertical": false}, {"at": [180, 234], "vertical": true}, {"at": [66, 368], "vertical": true}],
+      "patrols": [{"speed": 41, "start": 567, "path": [[66, -18], [66, 368], [378, 368]]}, {"speed": 32, "start": 72, "path": [[378, 368], [-18, 368]]}],
+      "solution": [[0, 0], [4, 2], [4.75, 3]],
+      "obstacle": {"type": "firewall", "at": 131, "control": 3, "vertical": false},
+      "switches": 3
+    },
+    {
+      "clock": 15,
+      "par": 13.0,
+      "route": {"speed": 54, "path": [[294, 432], [294, 234], [66, 234], [66, 432]]},
+      "signals": [{"at": [294, 368], "vertical": false}, {"at": [66, 368], "vertical": false}, {"at": [180, 234], "vertical": true}, {"at": [66, 234], "vertical": true}],
+      "patrols": [{"speed": 42, "start": 296, "path": [[66, -18], [66, 486]]}, {"speed": 31, "start": 458, "path": [[180, 486], [180, -18]]}, {"speed": 31, "start": 0, "path": [[180, -18], [180, 486]]}],
+      "solution": [[0, 0], [0, 2], [2, 1], [6.75, 3]],
+      "obstacle": {"type": "firewall", "at": 369, "control": 3, "vertical": false},
+      "switches": 4
+    }
+  ],
   "route": {"speed": 43, "path": [[294, 432], [294, 234], [28, 234]]},
+  "linked": [2, 3],
   "signals": [
     {"at": [180, 234], "vertical": false},
     {"at": [66, 234], "vertical": true},
@@ -16,5 +40,5 @@
     {"speed": 42, "start": 4, "path": [[180, 486], [180, 368], [378, 368]]},
     {"speed": 30, "start": 46, "path": [[378, 234], [-18, 234]]}
   ],
-  "solution": [[0, 0], [2.5, 2], [5.75, 3], [10.25, 1], [13.5, 0], [19.25, 2], [21.5, 0], [22.5, 0]]
+  "solution": [[0, 0], [2.5, 2], [10.25, 1], [13.5, 0], [19.25, 2], [21.5, 0], [22.5, 0]]
 }
