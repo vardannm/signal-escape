@@ -1,0 +1,18 @@
+{
+  "name": "Harbor Lights",
+  "difficulty": "Medium",
+  "clock": 22,
+  "par": 17,
+  "tip": "A patrol drives the bottom road the same way you do. Stay well behind it.",
+  "route": {"speed": 50, "path": [[294, 36], [294, 368], [180, 368], [180, 36]]},
+  "signals": [
+    {"at": [294, 234], "vertical": false},
+    {"at": [180, 234], "vertical": true},
+    {"at": [180, 100], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 35, "start": 159, "path": [[-18, 100], [378, 100]]},
+    {"speed": 50, "start": 331, "path": [[378, 368], [-18, 368]]}
+  ],
+  "solution": [[2.75, 0], [4.75, 2], [13.25, 2]]
+}

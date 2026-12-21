@@ -1,0 +1,19 @@
+{
+  "name": "Lantern Row",
+  "difficulty": "Medium",
+  "clock": 21,
+  "par": 16.5,
+  "tip": "A patrol drives part of your route the same way. Keep your distance.",
+  "route": {"speed": 40, "path": [[332, 100], [180, 100], [180, 234], [294, 234], [294, 432]]},
+  "signals": [
+    {"at": [294, 368], "vertical": true},
+    {"at": [180, 234], "vertical": true},
+    {"at": [294, 234], "vertical": true},
+    {"at": [294, 100], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 51, "start": 309, "path": [[-18, 234], [180, 234], [180, 368], [378, 368]]},
+    {"speed": 50, "start": 288, "path": [[378, 100], [-18, 100]]}
+  ],
+  "solution": [[0, 2], [2.75, 0], [12, 0]]
+}

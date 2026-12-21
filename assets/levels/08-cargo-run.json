@@ -1,0 +1,19 @@
+{
+  "name": "Cargo Run",
+  "difficulty": "Medium",
+  "clock": 24,
+  "par": 19.5,
+  "tip": "You share the east street with a patrol heading your way. Keep your distance.",
+  "route": {"speed": 46, "path": [[66, 432], [66, 368], [294, 368], [294, 100], [28, 100]]},
+  "signals": [
+    {"at": [180, 368], "vertical": true},
+    {"at": [294, 368], "vertical": false},
+    {"at": [66, 100], "vertical": true},
+    {"at": [180, 100], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 50, "start": 94, "path": [[-18, 234], [378, 234]]},
+    {"speed": 45, "start": 456, "path": [[294, 486], [294, -18]]}
+  ],
+  "solution": [[2.75, 0], [3.25, 1], [5, 1], [15.75, 2]]
+}

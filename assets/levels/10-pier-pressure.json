@@ -1,0 +1,20 @@
+{
+  "name": "Pier Pressure",
+  "difficulty": "Hard",
+  "clock": 20,
+  "par": 15,
+  "tip": "Two patrols run the bottom road in convoy. Hold them before you cross.",
+  "route": {"speed": 44, "path": [[28, 100], [294, 100], [294, 432]]},
+  "signals": [
+    {"at": [66, 100], "vertical": true},
+    {"at": [294, 368], "vertical": true},
+    {"at": [180, 100], "vertical": true},
+    {"at": [294, 234], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 33, "start": 12, "path": [[-18, 368], [378, 368]]},
+    {"speed": 37, "start": 44, "path": [[-18, 368], [378, 368]]},
+    {"speed": 50, "start": 211, "path": [[180, -18], [180, 234], [378, 234]]}
+  ],
+  "solution": [[0, 1], [2, 2], [5.5, 3], [8.75, 1]]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Getaway",
+  "difficulty": "Master",
+  "clock": 33,
+  "par": 28.5,
+  "tip": "Set a signal before you start the run.",
+  "route": {"speed": 43, "path": [[294, 432], [294, 234], [28, 234]]},
+  "signals": [
+    {"at": [180, 234], "vertical": false},
+    {"at": [66, 234], "vertical": true},
+    {"at": [294, 234], "vertical": true},
+    {"at": [294, 368], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 30, "start": 558, "path": [[66, -18], [66, 234], [378, 234]]},
+    {"speed": 42, "start": 4, "path": [[180, 486], [180, 368], [378, 368]]},
+    {"speed": 30, "start": 46, "path": [[378, 234], [-18, 234]]}
+  ],
+  "solution": [[0, 0], [2.5, 2], [5.75, 3], [10.25, 1], [13.5, 0], [19.25, 2], [21.5, 0], [22.5, 0]]
+}

@@ -913,13 +913,17 @@ class _Progress extends StatelessWidget {
             ),
             Flexible(
               child: Text(
-                '${districts[d]}  ·  $cleared / ${missions.length} CLEARED',
+                '${districtName(d)}  ·  $cleared / ${missions.length} CLEARED',
                 style: label(cool, 10),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
             const SizedBox(width: 10),
-            for (int i = d * perDistrict; i < (d + 1) * perDistrict; i++)
+            for (
+              int i = d * perDistrict;
+              i < math.min(missions.length, (d + 1) * perDistrict);
+              i++
+            )
               Container(
                 margin: const EdgeInsets.only(left: 3),
                 height: 5,
@@ -937,13 +941,13 @@ class _Progress extends StatelessWidget {
         ),
         const SizedBox(height: 9),
         Semantics(
-          label: 'District ${d + 1} of ${districts.length}',
+          label: 'District ${d + 1} of $districtCount',
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              for (int k = 0; k < districts.length; k++)
+              for (int k = 0; k < districtCount; k++)
                 Tooltip(
-                  message: districts[k],
+                  message: districtName(k),
                   child: Container(
                     margin: const EdgeInsets.symmetric(horizontal: 3),
                     width: k == d ? 16 : 6,
@@ -951,7 +955,7 @@ class _Progress extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(3),
                       color: progress.districtCleared(k)
-                          ? districtAccents[k]
+                          ? districtAccents[k % districtAccents.length]
                           : k == d
                           ? accent.withAlpha(150)
                           : const Color(0xff2c3347),
@@ -1055,7 +1059,7 @@ Future<int?> chooseLevel(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (int d = 0; d < districts.length; d++) ...[
+        for (int d = 0; d < districtCount; d++) ...[
           Padding(
             padding: EdgeInsets.fromLTRB(4, d == 0 ? 0 : 14, 4, 10),
             child: Row(
@@ -1067,7 +1071,7 @@ Future<int?> chooseLevel(
                 ),
                 const SizedBox(width: 9),
                 Text(
-                  '${number(d + 1)}  ${districts[d]}',
+                  '${number(d + 1)}  ${districtName(d)}',
                   style: label(Colors.white, 12),
                 ),
                 const Spacer(),

@@ -1,0 +1,21 @@
+{
+  "name": "Vanishing Point",
+  "difficulty": "Expert",
+  "clock": 24,
+  "par": 19,
+  "tip": "The last run. Every street is watched, so plan the whole route first.",
+  "route": {"speed": 44, "path": [[66, 432], [66, 100], [180, 100], [180, 432]]},
+  "signals": [
+    {"at": [66, 100], "vertical": true},
+    {"at": [66, 234], "vertical": false},
+    {"at": [180, 100], "vertical": true},
+    {"at": [180, 234], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 48, "start": 100, "path": [[378, 368], [-18, 368]]},
+    {"speed": 46, "start": 482, "path": [[-18, 368], [294, 368], [294, -18]]},
+    {"speed": 55, "start": 256, "path": [[-18, 368], [378, 368]]},
+    {"speed": 44, "start": 242, "path": [[-18, 100], [378, 100]]}
+  ],
+  "solution": [[3.25, 1], [4.5, 0], [6.25, 0], [7.25, 2], [12, 3]]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Greenway",
+  "difficulty": "Hard",
+  "clock": 17,
+  "par": 12,
+  "tip": "A patrol drives part of your route the same way. Keep your distance.",
+  "route": {"speed": 48, "path": [[66, 36], [66, 100], [180, 100], [180, 432]]},
+  "signals": [
+    {"at": [180, 100], "vertical": false},
+    {"at": [180, 234], "vertical": false},
+    {"at": [66, 100], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 37, "start": 162, "path": [[378, 368], [-18, 368]]},
+    {"speed": 45, "start": 85, "path": [[180, -18], [180, 486]]}
+  ],
+  "solution": [[0.25, 2], [1.25, 0], [2.5, 0], [4, 1]]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Freight Line",
+  "difficulty": "Medium",
+  "clock": 17,
+  "par": 13,
+  "tip": "A patrol drives part of your route the same way. Keep your distance.",
+  "route": {"speed": 43, "path": [[180, 36], [180, 368], [28, 368]]},
+  "signals": [
+    {"at": [180, 234], "vertical": false},
+    {"at": [66, 368], "vertical": true},
+    {"at": [180, 368], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 48, "start": 320, "path": [[66, 486], [66, -18]]},
+    {"speed": 46, "start": 655, "path": [[294, -18], [294, 368], [-18, 368]]}
+  ],
+  "solution": [[3.25, 0], [6.5, 2], [7, 1]]
+}

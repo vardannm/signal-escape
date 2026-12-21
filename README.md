@@ -36,25 +36,49 @@ The APK uses the debug signing key for local playtesting. Serve the contents of 
 
 ## Project layout
 
-- [Simulation and missions](lib/engine.dart) define speed, signal timing, routes, detection, par times and win conditions.
+- [Levels](assets/levels) hold one JSON file per mission, played in file-name order.
+- [Simulation](lib/engine.dart) defines speed, signal timing, routes, detection and win conditions, and reads the level files.
 - [City artwork](lib/city.dart) draws the roads, city blocks, vehicles and signals, and tints each district.
 - [Game screen](lib/main.dart) manages input, results, gadgets and sound.
 - [Opening](lib/intro.dart) and [main menu](lib/premium_menu.dart) hold the intro animation, menu and mission list.
 - [Progress](lib/progress.dart) stores coins, stars, unlocks and garage items. The [garage](lib/shop.dart) sells them.
 - [Training](lib/tutorial.dart) defines the lessons and coach steps.
-- [Gameplay tests](test/engine_test.dart) replay a solution for every mission with timing offsets and check the economy. [UI tests](test/widget_test.dart) cover the opening, training, garage and two portrait sizes.
+- [Gameplay tests](test/engine_test.dart) replay the solution stored in every level file with timing offsets and check the economy. [UI tests](test/widget_test.dart) cover the opening, training, garage and two portrait sizes.
 - [Sound generator](tool/sound.cjs) produces the four bundled WAV cues using Node.js. The Barlow Condensed font is distributed under the [SIL Open Font License](assets/Barlow-license.txt).
 
 ## Making levels
 
-Two development scripts live in the ignored `.tools` folder. `gen_test.dart` builds random layouts and keeps only fair ones. A fair layout fails if you never touch a signal, has a solution found by beam search, and has no taps closer than half a second apart. Each tap of that solution must still work a quarter second early or late. It prints each layout as code with a clock and par time. `bfs_test.dart` reports the fastest escape and the timing slack of every mission. Run them with the flutter test command. `import_levels.cjs` turns the generator output into missions, ordered by difficulty with names and tips that match each layout, and writes their solutions for the tests.
+Each mission is one file in `assets/levels`, such as `01-first-shift.json`. The game loads every JSON file in that folder when it starts, sorted by file name, and every five files make a district. To add a level, add a file; to reorder, rename. Files past the ten named districts open numbered ones.
+
+```json
+{
+  "name": "First Shift",
+  "difficulty": "Easy",
+  "clock": 23,
+  "par": 17,
+  "tip": "Let the patrol pass, then tap the signal to open your lane.",
+  "route": {"speed": 40, "path": [[66, 432], [66, 234], [294, 234], [294, 36]]},
+  "signals": [{"at": [180, 234], "vertical": true}],
+  "patrols": [{"speed": 28, "start": 96, "path": [[180, -18], [180, 486]]}],
+  "solution": [[8, 0]]
+}
+```
+
+- The map is 360 × 468. Crossings sit at x 66, 180 and 294 and y 100, 234 and 368. Paths start and end off the map or at its edge.
+- `clock` is the timer in seconds. `par` is the three-star time.
+- `difficulty` is Easy, Medium, Hard, Expert or Master. It sets the label colour and the coin prize.
+- `vertical` is true when a signal starts green for north–south traffic.
+- A patrol starts `start` pixels along its path and loops forever. Paths with more than two points turn.
+- `solution` lists taps as [seconds into the run, signal index]. The tests replay it a quarter second early and late, and check that the level fails with no taps.
+
+Two development scripts live in the ignored `.tools` folder. `gen_test.dart` builds random layouts and keeps only fair ones. A fair layout fails if you never touch a signal, has a solution found by beam search, and has no taps closer than half a second apart. Each tap of that solution must still work a quarter second early or late. It prints each layout as a JSON line with a clock and par time. `bfs_test.dart` reports the fastest escape and the timing slack of every mission. Run them with the flutter test command. `node .tools/import_levels.cjs <count> <generator output files>` picks that many new layouts, orders them by difficulty, and writes them into `assets/levels` after the existing files, with names, tips and solutions.
 
 ```sh
 flutter test .tools/gen_test.dart --dart-define=SEED=7 --dart-define=COPS=3 --dart-define=TAPS=4
 flutter test .tools/bfs_test.dart --dart-define=ONLY=6,7
 ```
 
-Par is the fastest escape plus 1.25 seconds, rounded up to the half second. When you add a mission, also add its solution to `test/engine_test.dart`.
+Par is the fastest escape plus 1.25 seconds, rounded up to the half second.
 
 # Night Run cover
 

@@ -1,0 +1,20 @@
+{
+  "name": "Ghost Run",
+  "difficulty": "Master",
+  "clock": 20,
+  "par": 15.5,
+  "tip": "Watch the red arrows: a patrol turns at a crossing.",
+  "route": {"speed": 42, "path": [[28, 368], [66, 368], [66, 234], [294, 234], [294, 36]]},
+  "signals": [
+    {"at": [180, 234], "vertical": true},
+    {"at": [66, 234], "vertical": false},
+    {"at": [294, 234], "vertical": true},
+    {"at": [294, 100], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 51, "start": 246, "path": [[378, 100], [-18, 100]]},
+    {"speed": 55, "start": 283, "path": [[-18, 234], [294, 234], [294, -18]]},
+    {"speed": 52, "start": 175, "path": [[294, 486], [294, -18]]}
+  ],
+  "solution": [[0, 0], [2.75, 1], [8.25, 2], [9, 3], [11, 3]]
+}

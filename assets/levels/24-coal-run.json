@@ -1,0 +1,19 @@
+{
+  "name": "Coal Run",
+  "difficulty": "Hard",
+  "clock": 18,
+  "par": 14,
+  "tip": "Watch the red arrows: a patrol turns at a crossing.",
+  "route": {"speed": 50, "path": [[66, 36], [66, 100], [294, 100], [294, 432]]},
+  "signals": [
+    {"at": [294, 234], "vertical": false},
+    {"at": [294, 368], "vertical": false},
+    {"at": [180, 100], "vertical": true},
+    {"at": [66, 368], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 35, "start": 67, "path": [[378, 368], [-18, 368]]},
+    {"speed": 53, "start": 465, "path": [[180, -18], [180, 368], [-18, 368]]}
+  ],
+  "solution": [[0, 0], [0, 1], [2.5, 2]]
+}

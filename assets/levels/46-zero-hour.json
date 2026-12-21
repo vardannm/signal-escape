@@ -1,0 +1,20 @@
+{
+  "name": "Zero Hour",
+  "difficulty": "Master",
+  "clock": 17,
+  "par": 13,
+  "tip": "A patrol comes along your street the other way. Let it clear first.",
+  "route": {"speed": 51, "path": [[180, 432], [180, 368], [66, 368], [66, 234], [332, 234]]},
+  "signals": [
+    {"at": [180, 368], "vertical": true},
+    {"at": [66, 368], "vertical": true},
+    {"at": [294, 234], "vertical": false},
+    {"at": [66, 234], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 37, "start": 391, "path": [[-18, 100], [66, 100], [66, 486]]},
+    {"speed": 46, "start": 595, "path": [[294, -18], [294, 368], [-18, 368]]},
+    {"speed": 32, "start": 38, "path": [[-18, 234], [378, 234]]}
+  ],
+  "solution": [[0.25, 3], [2.25, 1], [4.75, 3], [6.5, 2], [7.5, 2]]
+}

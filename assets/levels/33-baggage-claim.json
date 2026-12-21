@@ -1,0 +1,18 @@
+{
+  "name": "Baggage Claim",
+  "difficulty": "Expert",
+  "clock": 22,
+  "par": 17.5,
+  "tip": "A patrol drives part of your route the same way. Keep your distance.",
+  "route": {"speed": 48, "path": [[180, 432], [180, 100], [294, 100], [294, 432]]},
+  "signals": [
+    {"at": [180, 234], "vertical": true},
+    {"at": [294, 368], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 43, "start": 39, "path": [[294, -18], [294, 486]]},
+    {"speed": 31, "start": 315, "path": [[-18, 368], [378, 368]]},
+    {"speed": 55, "start": 79, "path": [[378, 234], [-18, 234]]}
+  ],
+  "solution": [[1.5, 0], [3, 0], [9.5, 1], [13.75, 1]]
+}

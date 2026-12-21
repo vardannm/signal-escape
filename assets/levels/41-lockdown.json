@@ -1,0 +1,20 @@
+{
+  "name": "Lockdown",
+  "difficulty": "Expert",
+  "clock": 19,
+  "par": 15,
+  "tip": "A patrol comes along your street the other way. Let it clear first.",
+  "route": {"speed": 53, "path": [[180, 36], [180, 234], [66, 234], [66, 368], [332, 368]]},
+  "signals": [
+    {"at": [294, 368], "vertical": false},
+    {"at": [180, 100], "vertical": false},
+    {"at": [180, 368], "vertical": true},
+    {"at": [66, 368], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 39, "start": 643, "path": [[294, 486], [294, 100], [-18, 100]]},
+    {"speed": 39, "start": 86, "path": [[378, 100], [-18, 100]]},
+    {"speed": 57, "start": 15, "path": [[66, 486], [66, -18]]}
+  ],
+  "solution": [[0, 1], [0, 2], [10.25, 0], [11.75, 0]]
+}

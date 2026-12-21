@@ -1,0 +1,20 @@
+{
+  "name": "Signal Box",
+  "difficulty": "Hard",
+  "clock": 17,
+  "par": 13,
+  "tip": "Set a signal before you start the run.",
+  "route": {"speed": 53, "path": [[66, 432], [66, 234], [180, 234], [180, 100], [332, 100]]},
+  "signals": [
+    {"at": [66, 368], "vertical": false},
+    {"at": [294, 100], "vertical": false},
+    {"at": [180, 100], "vertical": false},
+    {"at": [180, 234], "vertical": true},
+    {"at": [66, 100], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 41, "start": 584, "path": [[66, 486], [66, 100], [378, 100]]},
+    {"speed": 32, "start": 65, "path": [[378, 100], [-18, 100]]}
+  ],
+  "solution": [[0, 0], [4, 2], [4.75, 3]]
+}

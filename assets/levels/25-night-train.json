@@ -1,0 +1,18 @@
+{
+  "name": "Night Train",
+  "difficulty": "Hard",
+  "clock": 21,
+  "par": 16,
+  "tip": "Two patrols cross your route. Time each crossing.",
+  "route": {"speed": 49, "path": [[180, 36], [180, 100], [66, 100], [66, 368], [332, 368]]},
+  "signals": [
+    {"at": [66, 100], "vertical": true},
+    {"at": [66, 234], "vertical": false},
+    {"at": [294, 368], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 53, "start": 240, "path": [[-18, 234], [378, 234]]},
+    {"speed": 34, "start": 106, "path": [[294, -18], [294, 486]]}
+  ],
+  "solution": [[2.5, 0], [5.25, 1], [8, 2], [12.5, 2]]
+}

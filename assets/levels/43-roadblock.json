@@ -1,0 +1,21 @@
+{
+  "name": "Roadblock",
+  "difficulty": "Expert",
+  "clock": 19,
+  "par": 14,
+  "tip": "A patrol comes along your street the other way. Let it clear first.",
+  "route": {"speed": 47, "path": [[66, 36], [66, 234], [180, 234], [180, 100], [332, 100]]},
+  "signals": [
+    {"at": [66, 234], "vertical": false},
+    {"at": [294, 100], "vertical": true},
+    {"at": [180, 234], "vertical": false},
+    {"at": [180, 100], "vertical": false},
+    {"at": [66, 100], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 45, "start": 215, "path": [[66, -18], [66, 486]]},
+    {"speed": 56, "start": 102, "path": [[294, 486], [294, -18]]},
+    {"speed": 33, "start": 172, "path": [[378, 100], [-18, 100]]}
+  ],
+  "solution": [[0.25, 4], [1.75, 0], [8.25, 3], [10.5, 1]]
+}

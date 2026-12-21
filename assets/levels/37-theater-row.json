@@ -1,0 +1,20 @@
+{
+  "name": "Theater Row",
+  "difficulty": "Expert",
+  "clock": 15,
+  "par": 10.5,
+  "tip": "A patrol comes along your street the other way. Let it clear first.",
+  "route": {"speed": 50, "path": [[332, 234], [294, 234], [294, 100], [28, 100]]},
+  "signals": [
+    {"at": [294, 234], "vertical": true},
+    {"at": [180, 100], "vertical": true},
+    {"at": [294, 100], "vertical": false},
+    {"at": [66, 100], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 38, "start": 357, "path": [[378, 100], [294, 100], [294, 486]]},
+    {"speed": 41, "start": 482, "path": [[294, 486], [294, -18]]},
+    {"speed": 51, "start": 310, "path": [[66, 486], [66, -18]]}
+  ],
+  "solution": [[0.75, 3], [2.25, 2], [4.5, 1], [6.75, 3]]
+}

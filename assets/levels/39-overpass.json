@@ -1,0 +1,20 @@
+{
+  "name": "Overpass",
+  "difficulty": "Expert",
+  "clock": 20,
+  "par": 15.5,
+  "tip": "Watch the red arrows: a patrol turns at a crossing.",
+  "route": {"speed": 41, "path": [[332, 100], [294, 100], [294, 368], [28, 368]]},
+  "signals": [
+    {"at": [294, 368], "vertical": false},
+    {"at": [180, 368], "vertical": false},
+    {"at": [66, 368], "vertical": true},
+    {"at": [294, 234], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 43, "start": 109, "path": [[180, -18], [180, 486]]},
+    {"speed": 46, "start": 243, "path": [[180, 486], [180, -18]]},
+    {"speed": 41, "start": 318, "path": [[378, 100], [294, 100], [294, 486]]}
+  ],
+  "solution": [[1.25, 0], [7.75, 1], [8.5, 1], [11.75, 2]]
+}

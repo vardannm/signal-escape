@@ -1,0 +1,20 @@
+{
+  "name": "Dragnet",
+  "difficulty": "Expert",
+  "clock": 18,
+  "par": 13,
+  "tip": "Set a signal before you start the run.",
+  "route": {"speed": 54, "path": [[294, 36], [294, 234], [66, 234], [66, 36]]},
+  "signals": [
+    {"at": [294, 100], "vertical": false},
+    {"at": [66, 100], "vertical": false},
+    {"at": [180, 234], "vertical": true},
+    {"at": [66, 234], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 42, "start": 295, "path": [[66, 486], [66, -18]]},
+    {"speed": 31, "start": 461, "path": [[180, -18], [180, 486]]},
+    {"speed": 31, "start": 12, "path": [[180, 486], [180, -18]]}
+  ],
+  "solution": [[0, 0], [0, 2], [2, 1], [6.75, 3]]
+}

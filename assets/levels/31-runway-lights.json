@@ -1,0 +1,19 @@
+{
+  "name": "Runway Lights",
+  "difficulty": "Hard",
+  "clock": 28,
+  "par": 24,
+  "tip": "A patrol comes along your street the other way. Let it clear first.",
+  "route": {"speed": 46, "path": [[180, 432], [180, 368], [294, 368], [294, 36]]},
+  "signals": [
+    {"at": [294, 100], "vertical": false},
+    {"at": [180, 368], "vertical": false},
+    {"at": [294, 234], "vertical": true},
+    {"at": [294, 368], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 46, "start": 37, "path": [[-18, 100], [378, 100]]},
+    {"speed": 39, "start": 61, "path": [[-18, 100], [294, 100], [294, 486]]}
+  ],
+  "solution": [[0, 3], [11.25, 1], [14, 3], [15.25, 0]]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Cobblestone",
+  "difficulty": "Medium",
+  "clock": 18,
+  "par": 13.5,
+  "tip": "Two patrols cross your route. Time each crossing.",
+  "route": {"speed": 40, "path": [[28, 100], [180, 100], [180, 432]]},
+  "signals": [
+    {"at": [180, 234], "vertical": true},
+    {"at": [66, 100], "vertical": true},
+    {"at": [180, 100], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 54, "start": 58, "path": [[378, 234], [-18, 234]]},
+    {"speed": 42, "start": 4, "path": [[66, 486], [66, -18]]}
+  ],
+  "solution": [[2.5, 2], [4.75, 0], [5.75, 0]]
+}

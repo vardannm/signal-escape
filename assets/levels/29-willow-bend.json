@@ -1,0 +1,20 @@
+{
+  "name": "Willow Bend",
+  "difficulty": "Hard",
+  "clock": 27,
+  "par": 22,
+  "tip": "Watch the red arrows: a patrol turns at a crossing.",
+  "route": {"speed": 43, "path": [[294, 36], [294, 368], [66, 368], [66, 36]]},
+  "signals": [
+    {"at": [294, 100], "vertical": true},
+    {"at": [294, 234], "vertical": false},
+    {"at": [180, 368], "vertical": false},
+    {"at": [66, 100], "vertical": false},
+    {"at": [294, 368], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 31, "start": 376, "path": [[378, 368], [-18, 368]]},
+    {"speed": 42, "start": 303, "path": [[378, 234], [294, 234], [294, 486]]}
+  ],
+  "solution": [[0, 3], [2.5, 4], [3, 1], [4.75, 4]]
+}

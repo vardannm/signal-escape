@@ -1,0 +1,20 @@
+{
+  "name": "Rush Hour",
+  "difficulty": "Hard",
+  "clock": 23,
+  "par": 18.5,
+  "tip": "Release the middle patrol early so it clears your path.",
+  "route": {"speed": 49, "path": [[66, 432], [66, 234], [294, 234], [294, 100], [28, 100]]},
+  "signals": [
+    {"at": [66, 368], "vertical": false},
+    {"at": [180, 234], "vertical": false},
+    {"at": [294, 234], "vertical": true},
+    {"at": [180, 100], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 58, "start": 90, "path": [[378, 368], [-18, 368]]},
+    {"speed": 44, "start": 38, "path": [[180, 486], [180, -18]]},
+    {"speed": 55, "start": 78, "path": [[378, 100], [-18, 100]]}
+  ],
+  "solution": [[0, 0], [0, 1], [5.7, 1], [8.5, 2], [10.25, 3], [13.75, 3]]
+}

@@ -17,7 +17,20 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   final prefs = await SharedPreferences.getInstance();
+  await loadMissions();
   runApp(NightRun(prefs));
+}
+
+// Loads every JSON file in assets/levels. Drop in a file to add a level.
+Future<void> loadMissions([AssetBundle? bundle]) async {
+  final assets = bundle ?? rootBundle;
+  final manifest = await AssetManifest.loadFromAssetBundle(assets);
+  final paths = manifest.listAssets().where(
+    (p) => p.startsWith('assets/levels/') && p.endsWith('.json'),
+  );
+  missions = parseLevels({
+    for (final p in paths) p: await assets.loadString(p),
+  });
 }
 
 class NightRun extends StatelessWidget {

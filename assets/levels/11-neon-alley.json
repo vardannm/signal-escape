@@ -1,0 +1,19 @@
+{
+  "name": "Neon Alley",
+  "difficulty": "Hard",
+  "clock": 17,
+  "par": 12.5,
+  "tip": "A patrol takes the same corner you do. Never be side by side.",
+  "route": {"speed": 44, "path": [[332, 368], [294, 368], [294, 234], [180, 234], [180, 36]]},
+  "signals": [
+    {"at": [180, 100], "vertical": true},
+    {"at": [180, 234], "vertical": true},
+    {"at": [294, 368], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 37, "start": 286, "path": [[378, 368], [294, 368], [294, -18]]},
+    {"speed": 33, "start": 371, "path": [[378, 100], [-18, 100]]},
+    {"speed": 51, "start": 321, "path": [[378, 368], [-18, 368]]}
+  ],
+  "solution": [[5.25, 1], [5.75, 0], [8.25, 0]]
+}

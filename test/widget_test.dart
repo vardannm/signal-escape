@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
+    await loadMissions();
     await (FontLoader(
       'Barlow',
     )..addFont(rootBundle.load('assets/Display.ttf'))).load();

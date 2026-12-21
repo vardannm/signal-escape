@@ -1,0 +1,20 @@
+{
+  "name": "Park Gates",
+  "difficulty": "Hard",
+  "clock": 22,
+  "par": 17.5,
+  "tip": "Watch the red arrows: a patrol turns at a crossing.",
+  "route": {"speed": 52, "path": [[294, 432], [294, 368], [66, 368], [66, 100], [332, 100]]},
+  "signals": [
+    {"at": [180, 100], "vertical": false},
+    {"at": [66, 234], "vertical": true},
+    {"at": [180, 368], "vertical": true},
+    {"at": [294, 368], "vertical": false},
+    {"at": [294, 234], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 47, "start": 530, "path": [[294, -18], [294, 234], [-18, 234]]},
+    {"speed": 50, "start": 184, "path": [[378, 234], [-18, 234]]}
+  ],
+  "solution": [[0.25, 3], [2.25, 2], [5.5, 1], [7, 1]]
+}

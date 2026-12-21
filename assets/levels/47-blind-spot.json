@@ -1,0 +1,21 @@
+{
+  "name": "Blind Spot",
+  "difficulty": "Master",
+  "clock": 23,
+  "par": 18.5,
+  "tip": "Set a signal before you start the run.",
+  "route": {"speed": 51, "path": [[66, 36], [66, 368], [180, 368], [180, 100], [332, 100]]},
+  "signals": [
+    {"at": [294, 100], "vertical": false},
+    {"at": [180, 368], "vertical": false},
+    {"at": [66, 100], "vertical": false},
+    {"at": [180, 100], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 57, "start": 169, "path": [[294, 486], [294, -18]]},
+    {"speed": 31, "start": 155, "path": [[180, 486], [180, -18]]},
+    {"speed": 41, "start": 243, "path": [[66, -18], [66, 368], [378, 368]]},
+    {"speed": 32, "start": 191, "path": [[294, -18], [294, 100], [-18, 100]]}
+  ],
+  "solution": [[0, 2], [2, 3], [4.25, 0], [14, 0]]
+}

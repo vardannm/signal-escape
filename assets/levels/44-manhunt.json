@@ -1,0 +1,20 @@
+{
+  "name": "Manhunt",
+  "difficulty": "Master",
+  "clock": 21,
+  "par": 17,
+  "tip": "A patrol drives part of your route the same way. Keep your distance.",
+  "route": {"speed": 46, "path": [[180, 432], [180, 234], [294, 234], [294, 100], [28, 100]]},
+  "signals": [
+    {"at": [66, 100], "vertical": false},
+    {"at": [180, 234], "vertical": false},
+    {"at": [294, 100], "vertical": true},
+    {"at": [180, 368], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 36, "start": 307, "path": [[378, 368], [-18, 368]]},
+    {"speed": 51, "start": 357, "path": [[66, 486], [66, -18]]},
+    {"speed": 52, "start": 1, "path": [[378, 100], [-18, 100]]}
+  ],
+  "solution": [[3, 1], [5, 2], [8.5, 2], [11.75, 0], [13.5, 0]]
+}

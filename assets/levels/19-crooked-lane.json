@@ -1,0 +1,19 @@
+{
+  "name": "Crooked Lane",
+  "difficulty": "Medium",
+  "clock": 17,
+  "par": 13,
+  "tip": "Watch the red arrows: a patrol turns at a crossing.",
+  "route": {"speed": 53, "path": [[332, 100], [66, 100], [66, 432]]},
+  "signals": [
+    {"at": [180, 100], "vertical": true},
+    {"at": [66, 234], "vertical": true},
+    {"at": [66, 100], "vertical": false},
+    {"at": [66, 368], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 49, "start": 116, "path": [[294, 486], [294, 100], [-18, 100]]},
+    {"speed": 30, "start": 176, "path": [[378, 368], [-18, 368]]}
+  ],
+  "solution": [[1.75, 0], [7, 3], [9, 3]]
+}

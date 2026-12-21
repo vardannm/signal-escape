@@ -1,0 +1,19 @@
+{
+  "name": "Fountain Loop",
+  "difficulty": "Hard",
+  "clock": 19,
+  "par": 14.5,
+  "tip": "Set a signal before you start the run.",
+  "route": {"speed": 54, "path": [[180, 36], [180, 234], [294, 234], [294, 368], [28, 368]]},
+  "signals": [
+    {"at": [66, 368], "vertical": true},
+    {"at": [180, 234], "vertical": true},
+    {"at": [294, 234], "vertical": false},
+    {"at": [180, 100], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 46, "start": 151, "path": [[294, 486], [294, -18]]},
+    {"speed": 39, "start": 12, "path": [[180, 486], [180, -18]]}
+  ],
+  "solution": [[0, 0], [0, 3], [2.25, 2], [4.75, 2]]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "First Shift",
+  "difficulty": "Easy",
+  "clock": 23,
+  "par": 17,
+  "tip": "Let the patrol pass, then tap the signal to open your lane.",
+  "route": {"speed": 40, "path": [[66, 432], [66, 234], [294, 234], [294, 36]]},
+  "signals": [
+    {"at": [180, 234], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 28, "start": 96, "path": [[180, -18], [180, 486]]}
+  ],
+  "solution": [[8, 0]]
+}

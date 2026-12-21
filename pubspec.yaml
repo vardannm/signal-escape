@@ -16,6 +16,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/
+    - assets/levels/
   fonts:
     - family: Barlow
       fonts:

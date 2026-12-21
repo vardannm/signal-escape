@@ -1,0 +1,20 @@
+{
+  "name": "Midnight Convoy",
+  "difficulty": "Expert",
+  "clock": 20,
+  "par": 15.5,
+  "tip": "Two patrols climb the street you finish on, at different speeds. Watch both.",
+  "route": {"speed": 43, "path": [[332, 100], [180, 100], [180, 234], [66, 234], [66, 36]]},
+  "signals": [
+    {"at": [180, 100], "vertical": true},
+    {"at": [66, 234], "vertical": false},
+    {"at": [66, 100], "vertical": false},
+    {"at": [294, 100], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 30, "start": 116, "path": [[66, 486], [66, -18]]},
+    {"speed": 51, "start": 498, "path": [[66, 486], [66, -18]]},
+    {"speed": 38, "start": 277, "path": [[378, 234], [-18, 234]]}
+  ],
+  "solution": [[0, 1], [0, 2], [2.25, 0], [6.5, 1]]
+}

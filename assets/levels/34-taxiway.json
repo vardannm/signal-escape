@@ -1,0 +1,19 @@
+{
+  "name": "Taxiway",
+  "difficulty": "Expert",
+  "clock": 17,
+  "par": 12.5,
+  "tip": "A patrol drives part of your route the same way. Keep your distance.",
+  "route": {"speed": 51, "path": [[332, 368], [294, 368], [294, 100], [28, 100]]},
+  "signals": [
+    {"at": [294, 368], "vertical": true},
+    {"at": [294, 100], "vertical": true},
+    {"at": [66, 100], "vertical": false},
+    {"at": [180, 100], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 49, "start": 89, "path": [[66, 486], [66, -18]]},
+    {"speed": 45, "start": 395, "path": [[378, 100], [-18, 100]]}
+  ],
+  "solution": [[3, 1], [5, 1], [5.75, 3], [6.75, 2], [8.25, 2]]
+}

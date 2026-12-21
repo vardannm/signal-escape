@@ -1,6 +1,7 @@
 // Breadth-first search over signal switches. For each mission it prints the
 // fastest escape, a short tap list that wins, and how much timing slack each
 // tap has. Run with: scripts/flutter.ps1 test .tools/bfs_test.dart
+import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:night_run/engine.dart';
@@ -122,6 +123,11 @@ double play(Mission m, Taps taps, [double shift = 0, int? only]) {
 }
 
 void main() {
+  missions = parseLevels({
+    for (final file in Directory('assets/levels').listSync().whereType<File>())
+      if (file.path.endsWith('.json'))
+        file.path.replaceAll('\\', '/'): file.readAsStringSync(),
+  });
   test('solve missions', () {
     const only = String.fromEnvironment('ONLY');
     for (final (i, m) in missions.indexed) {

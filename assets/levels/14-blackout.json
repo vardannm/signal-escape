@@ -1,0 +1,21 @@
+{
+  "name": "Blackout",
+  "difficulty": "Expert",
+  "clock": 15,
+  "par": 11,
+  "tip": "Four patrols and a short clock. Set your first signals before you start.",
+  "route": {"speed": 54, "path": [[294, 36], [294, 234], [180, 234], [180, 432]]},
+  "signals": [
+    {"at": [294, 100], "vertical": false},
+    {"at": [180, 368], "vertical": true},
+    {"at": [294, 234], "vertical": false},
+    {"at": [180, 234], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 49, "start": 257, "path": [[294, -18], [294, 486]]},
+    {"speed": 55, "start": 160, "path": [[-18, 368], [378, 368]]},
+    {"speed": 33, "start": 297, "path": [[-18, 234], [378, 234]]},
+    {"speed": 34, "start": 96, "path": [[-18, 100], [378, 100]]}
+  ],
+  "solution": [[0, 0], [0, 3], [2.5, 2], [4.5, 1], [7, 1]]
+}

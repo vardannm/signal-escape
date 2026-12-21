@@ -1,0 +1,20 @@
+{
+  "name": "Last Light",
+  "difficulty": "Master",
+  "clock": 19,
+  "par": 15,
+  "tip": "A patrol comes along your street the other way. Let it clear first.",
+  "route": {"speed": 47, "path": [[294, 432], [294, 234], [66, 234], [66, 36]]},
+  "signals": [
+    {"at": [66, 100], "vertical": true},
+    {"at": [66, 234], "vertical": true},
+    {"at": [180, 234], "vertical": false},
+    {"at": [294, 234], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 56, "start": 289, "path": [[-18, 100], [180, 100], [180, 486]]},
+    {"speed": 43, "start": 166, "path": [[180, -18], [180, 486]]},
+    {"speed": 30, "start": 85, "path": [[-18, 234], [180, 234], [180, 486]]}
+  ],
+  "solution": [[2, 2], [2.5, 2], [3, 3], [7.75, 1], [8.5, 0], [10.75, 0]]
+}

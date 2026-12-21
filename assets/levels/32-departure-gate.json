@@ -1,0 +1,20 @@
+{
+  "name": "Departure Gate",
+  "difficulty": "Hard",
+  "clock": 20,
+  "par": 15.5,
+  "tip": "A patrol drives part of your route the same way. Keep your distance.",
+  "route": {"speed": 43, "path": [[66, 432], [66, 234], [180, 234], [180, 100], [28, 100]]},
+  "signals": [
+    {"at": [180, 100], "vertical": true},
+    {"at": [66, 368], "vertical": true},
+    {"at": [180, 234], "vertical": false},
+    {"at": [66, 234], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 30, "start": 308, "path": [[66, 486], [66, -18]]},
+    {"speed": 38, "start": 140, "path": [[180, -18], [180, 486]]},
+    {"speed": 49, "start": 43, "path": [[378, 100], [-18, 100]]}
+  ],
+  "solution": [[2.25, 2], [6, 2], [6.5, 0], [8.75, 0]]
+}

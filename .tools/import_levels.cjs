@@ -1,8 +1,8 @@
-// Turns generator output (@@ JSON lines) into missions for lib/engine.dart
-// and solutions for test/engine_test.dart.
+// Turns generator output (@@ JSON lines) into level files in assets/levels,
+// numbered after the ones already there, easiest first.
 // node .tools/import_levels.cjs <count> <output files...>
 const fs = require('fs');
-const [count, ...files] = process.argv.slice(2);
+const [count, ...inputs] = process.argv.slice(2);
 const names = {
   '66,100': 'a', '180,100': 'b', '294,100': 'c',
   '66,234': 'd', '180,234': 'e', '294,234': 'f',
@@ -37,12 +37,18 @@ function steps(nodes) {
 }
 
 const existing = new Set();
-const engine = fs.readFileSync('lib/engine.dart', 'utf8');
-for (const m of engine.matchAll(/RouteLine\(\[(.*?)\], \d+\)/g)) existing.add(m[1].replace(/\s/g, ''));
+const dir = 'assets/levels';
+const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
+const takenNames = new Set();
+for (const f of files) {
+  const level = JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8'));
+  existing.add(level.route.path.map(pt).join(',').replace(/\s/g, ''));
+  takenNames.add(level.name);
+}
 
 const levels = [];
 const seen = new Set();
-for (const f of files) {
+for (const f of inputs) {
   for (const line of fs.readFileSync(f, 'utf8').split(/\r?\n/)) {
     if (!line.startsWith('@@')) continue;
     const l = JSON.parse(line.slice(2));
@@ -99,8 +105,11 @@ const tipText = {
   preset: 'Set a signal before you start the run.',
 };
 const usedTips = {};
-const out = [], sols = [];
+const freeTitles = titles.filter((t) => !takenNames.has(t));
+const num = (v) => Number(Number(v).toFixed(2));
 uniq.forEach((l, i) => {
+  const number = files.length + i + 1;
+  const name = freeTitles[i] ?? `Run ${number}`;
   const position = i / Math.max(1, uniq.length - 1);
   const diff = position < .2 ? 'Medium' : position < .5 ? 'Hard' : position < .8 ? 'Expert' : 'Master';
   const options = Object.keys(tipText).filter((k) => l.features[k]);
@@ -111,25 +120,25 @@ uniq.forEach((l, i) => {
       'Three patrols, one route. Switch early and keep rolling.',
       'Four patrols on the map. Plan every switch before you start.'][l.patrols.length];
   if (options.length) usedTips[options[0]] = (usedTips[options[0]] ?? 0) + 1;
-  const lines = [
-    '  Mission(',
-    `    '${titles[i] ?? `Run ${i + 16}`}',`,
-    `    '${diff}',`,
-    `    ${l.clock},`,
-    `    '${tip}',`,
-    `    RouteLine([${l.path.map(pt).join(', ')}], ${Math.round(l.speed)}),`,
-    `    {${l.lights.map(([x, y, v]) => `${pt([x, y])}: ${v}`).join(', ')}},`,
-    '    [',
-    ...l.patrols.map((p) => p.nodes.length === 2
-      ? `      patrol(${pt(p.nodes[0])}, ${pt(p.nodes[1])}, ${Math.round(p.speed)}, ${p.start}),`
-      : `      turning([${p.nodes.map(pt).join(', ')}], ${Math.round(p.speed)}, ${p.start}),`),
-    '    ],',
-    `    par: ${Number(l.par).toFixed(1)},`,
-    '  ),',
-  ];
-  out.push(lines.join('\n'));
-  sols.push(`    [${l.taps.map(([t, s]) => `(${Number(t).toFixed(2)}, ${s})`).join(', ')}],`);
+  const xy = (p) => `[${p[0]}, ${p[1]}]`;
+  const text = [
+    '{',
+    `  "name": ${JSON.stringify(name)},`,
+    `  "difficulty": "${diff}",`,
+    `  "clock": ${l.clock},`,
+    `  "par": ${num(l.par)},`,
+    `  "tip": ${JSON.stringify(tip)},`,
+    `  "route": {"speed": ${Math.round(l.speed)}, "path": [${l.path.map(xy).join(', ')}]},`,
+    '  "signals": [',
+    l.lights.map(([x, y, v]) => `    {"at": [${x}, ${y}], "vertical": ${v}}`).join(',\n'),
+    '  ],',
+    '  "patrols": [',
+    l.patrols.map((p) => `    {"speed": ${Math.round(p.speed)}, "start": ${p.start}, "path": [${p.nodes.map(xy).join(', ')}]}`).join(',\n'),
+    '  ],',
+    `  "solution": [${l.taps.map(([t, k]) => `[${num(t)}, ${k}]`).join(', ')}]`,
+    '}',
+  ].join('\n') + '\n';
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  fs.writeFileSync(`${dir}/${String(number).padStart(2, '0')}-${slug}.json`, text);
 });
-fs.writeFileSync('.tools/levels.dart.txt', out.join('\n') + '\n');
-fs.writeFileSync('.tools/solutions.dart.txt', sols.join('\n') + '\n');
-console.error(uniq.map((l, i) => `${i + 16} ${l.score.toFixed(1)} taps ${l.taps.length} cops ${l.patrols.length} ${Object.keys(l.features).filter((k) => l.features[k]).join(',')}`).join('\n'));
+console.error(uniq.map((l, i) => `${files.length + i + 1} ${l.score.toFixed(1)} taps ${l.taps.length} cops ${l.patrols.length} ${Object.keys(l.features).filter((k) => l.features[k]).join(',')}`).join('\n'));

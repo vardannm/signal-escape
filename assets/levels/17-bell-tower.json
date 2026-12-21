@@ -1,0 +1,18 @@
+{
+  "name": "Bell Tower",
+  "difficulty": "Medium",
+  "clock": 19,
+  "par": 15,
+  "tip": "Two patrols share one road. Count both before you go.",
+  "route": {"speed": 46, "path": [[28, 234], [66, 234], [66, 368], [180, 368], [180, 36]]},
+  "signals": [
+    {"at": [180, 100], "vertical": true},
+    {"at": [66, 368], "vertical": false},
+    {"at": [66, 100], "vertical": false}
+  ],
+  "patrols": [
+    {"speed": 40, "start": 81, "path": [[-18, 100], [378, 100]]},
+    {"speed": 37, "start": 322, "path": [[-18, 100], [378, 100]]}
+  ],
+  "solution": [[2.5, 1], [5, 0], [10.5, 0]]
+}

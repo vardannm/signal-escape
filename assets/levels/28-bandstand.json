@@ -1,0 +1,19 @@
+{
+  "name": "Bandstand",
+  "difficulty": "Hard",
+  "clock": 13,
+  "par": 8.5,
+  "tip": "Three patrols, one route. Switch early and keep rolling.",
+  "route": {"speed": 47, "path": [[294, 36], [294, 100], [28, 100]]},
+  "signals": [
+    {"at": [66, 100], "vertical": true},
+    {"at": [294, 100], "vertical": false},
+    {"at": [180, 100], "vertical": true}
+  ],
+  "patrols": [
+    {"speed": 42, "start": 96, "path": [[180, -18], [180, 486]]},
+    {"speed": 53, "start": 430, "path": [[180, 486], [180, -18]]},
+    {"speed": 38, "start": 47, "path": [[294, 486], [294, -18]]}
+  ],
+  "solution": [[0.25, 1], [2.5, 2], [5, 0]]
+}
