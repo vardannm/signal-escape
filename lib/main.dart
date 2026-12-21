@@ -56,6 +56,7 @@ Color rank(Mission m) => switch (m.difficulty) {
   'Medium' => gold,
   'Hard' => const Color(0xffff9657),
   'Training' => const Color(0xff7fc4ff),
+  'Master' => const Color(0xffc38bff),
   _ => danger,
 };
 

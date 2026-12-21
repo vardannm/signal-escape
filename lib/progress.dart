@@ -80,7 +80,8 @@ int basePrize(Mission m) => switch (m.difficulty) {
   'Easy' => 10,
   'Medium' => 15,
   'Hard' => 20,
-  _ => 25,
+  'Expert' => 25,
+  _ => 30,
 };
 
 // Everything the game saves: best times, coins, garage and training.
@@ -98,6 +99,15 @@ class Progress {
   ].fold(0, (a, b) => a + b);
   int get cleared =>
       [for (int i = 0; i < missions.length; i++) best(i)].nonNulls.length;
+
+  int districtStars(int d) => [
+    for (int i = d * perDistrict; i < (d + 1) * perDistrict && i < missions.length; i++)
+      stars(i),
+  ].fold(0, (a, b) => a + b);
+  bool districtCleared(int d) => [
+    for (int i = d * perDistrict; i < (d + 1) * perDistrict && i < missions.length; i++)
+      best(i),
+  ].every((t) => t != null);
 
   // The first three missions are open. Each escape opens the next one.
   bool unlocked(int i) =>

@@ -10,6 +10,32 @@ const gold = Color(0xffffd037),
     cool = Color(0xffa9b1c9);
 const board = Size(360, 468);
 
+// A colour wash over each district's map, and its accent in menus.
+const districtTints = <Color?>[
+  null,
+  Color(0x5520c0b0),
+  Color(0x55d040c8),
+  Color(0x55e0a040),
+  Color(0x55d06a3a),
+  Color(0x5540c070),
+  Color(0x5540a0ff),
+  Color(0x557a50ff),
+  Color(0x55ff3050),
+  Color(0x55a0e0ff),
+];
+const districtAccents = [
+  Color(0xff7fa7ff),
+  Color(0xff3fd8c4),
+  Color(0xffe46ad8),
+  Color(0xffffc163),
+  Color(0xffff8a5c),
+  Color(0xff6fe08f),
+  Color(0xff5cc0ff),
+  Color(0xffa98bff),
+  Color(0xffff5d74),
+  Color(0xffc9f1ff),
+];
+
 Paint fill(Color c) => Paint()..color = c;
 Paint stroke(Color c, double w) => fill(c)
   ..style = PaintingStyle.stroke
@@ -196,10 +222,8 @@ class District extends CustomPainter {
       }
     }
     final bounds = Offset.zero & board;
-    // Each district has its own colour: blue downtown, teal harbor lights
-    // and magenta neon in the heights.
-    final tint = const [null, Color(0x5520c0b0), Color(0x55d040c8)][
-        districtOf(index).clamp(0, 2)];
+    // Each district has its own colour, from blue downtown to the icy grid.
+    final tint = districtTints[districtOf(index) % districtTints.length];
     if (tint != null) {
       canvas.drawRect(bounds, Paint()
         ..color = tint

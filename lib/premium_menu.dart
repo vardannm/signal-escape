@@ -891,63 +891,75 @@ class _Controls extends StatelessWidget {
   }
 }
 
-// Cleared missions, grouped by district.
+// The current district's five missions, and a dot for every district.
 class _Progress extends StatelessWidget {
   final Progress progress;
   const _Progress(this.progress);
   @override
   Widget build(BuildContext context) {
     final cleared = progress.cleared;
+    final d = districtOf(progress.current);
+    final accent = districtAccents[d % districtAccents.length];
     return Column(
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.flag_outlined,
-              size: 16,
-              color: cleared > 0 ? gold : cool,
+            Container(
+              width: 4,
+              height: 12,
+              color: accent,
+              margin: const EdgeInsets.only(right: 7),
             ),
-            const SizedBox(width: 7),
-            Text(
-              '$cleared / ${missions.length} CLEARED',
-              style: label(cool, 10),
+            Flexible(
+              child: Text(
+                '${districts[d]}  ·  $cleared / ${missions.length} CLEARED',
+                style: label(cool, 10),
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
+            const SizedBox(width: 10),
+            for (int i = d * perDistrict; i < (d + 1) * perDistrict; i++)
+              Container(
+                margin: const EdgeInsets.only(left: 3),
+                height: 5,
+                width: 13,
+                decoration: BoxDecoration(
+                  color: progress.best(i) != null
+                      ? gold
+                      : progress.unlocked(i)
+                      ? const Color(0xff5a6585)
+                      : const Color(0xff2c3347),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
           ],
         ),
         const SizedBox(height: 9),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (int d = 0; d < districts.length; d++) ...[
-              if (d > 0) const SizedBox(width: 10),
-              Tooltip(
-                message: districts[d],
-                child: Row(
-                  children: [
-                    for (
-                      int i = d * perDistrict;
-                      i < math.min(missions.length, (d + 1) * perDistrict);
-                      i++
-                    )
-                      Container(
-                        margin: const EdgeInsets.only(left: 3),
-                        height: 5,
-                        width: 14,
-                        decoration: BoxDecoration(
-                          color: progress.best(i) != null
-                              ? gold
-                              : progress.unlocked(i)
-                              ? const Color(0xff5a6585)
-                              : const Color(0xff2c3347),
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                  ],
+        Semantics(
+          label: 'District ${d + 1} of ${districts.length}',
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (int k = 0; k < districts.length; k++)
+                Tooltip(
+                  message: districts[k],
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 3),
+                    width: k == d ? 16 : 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(3),
+                      color: progress.districtCleared(k)
+                          ? districtAccents[k]
+                          : k == d
+                          ? accent.withAlpha(150)
+                          : const Color(0xff2c3347),
+                    ),
+                  ),
                 ),
-              ),
             ],
-          ],
+          ),
         ),
       ],
     );
@@ -1051,37 +1063,84 @@ Future<int?> chooseLevel(
                 Container(
                   width: 4,
                   height: 18,
-                  color: const [Color(0xff7fa7ff), Color(0xff3fd8c4), Color(0xffe46ad8)][d],
+                  color: districtAccents[d % districtAccents.length],
                 ),
                 const SizedBox(width: 9),
-                Text(districts[d], style: label(Colors.white, 12)),
+                Text(
+                  '${number(d + 1)}  ${districts[d]}',
+                  style: label(Colors.white, 12),
+                ),
                 const Spacer(),
                 const Icon(Icons.star_rounded, color: gold, size: 16),
                 const SizedBox(width: 3),
                 Text(
-                  '${[for (int i = d * perDistrict; i < (d + 1) * perDistrict && i < missions.length; i++) progress.stars(i)].fold(0, (a, b) => a + b)}'
-                  ' / ${perDistrict * 3}',
+                  '${progress.districtStars(d)} / ${perDistrict * 3}',
                   style: label(cool, 11),
                 ),
               ],
             ),
           ),
-          for (
-            int index = d * perDistrict;
-            index < math.min(missions.length, (d + 1) * perDistrict);
-            index++
-          )
-            _LevelRow(
-              index: index,
-              current: index == current,
-              progress: progress,
-              pick: () => Navigator.pop(sheet, index),
-            ),
+          if (!progress.unlocked(d * perDistrict))
+            Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+              decoration: BoxDecoration(
+                color: const Color(0xff141a29),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: const Color(0xff262e44)),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.lock_rounded, color: cool, size: 20),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      '$perDistrict missions. Escape mission '
+                      '${number(d * perDistrict)} to open this district.',
+                      style: const TextStyle(color: cool, fontSize: 13),
+                    ),
+                  ),
+                ],
+              ),
+            )
+          else
+            for (
+              int index = d * perDistrict;
+              index < math.min(missions.length, (d + 1) * perDistrict);
+              index++
+            )
+              _LevelRow(
+                index: index,
+                current: index == current,
+                progress: progress,
+                pick: () => Navigator.pop(sheet, index),
+              ),
         ],
       ],
     ),
   ),
 );
+
+// Scrolls the current mission into view when the list opens.
+class _Reveal extends StatefulWidget {
+  final Widget child;
+  const _Reveal({required this.child});
+  @override
+  State<_Reveal> createState() => _RevealState();
+}
+
+class _RevealState extends State<_Reveal> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) Scrollable.ensureVisible(context, alignment: .35);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
 
 class _LevelRow extends StatelessWidget {
   final int index;
@@ -1099,7 +1158,7 @@ class _LevelRow extends StatelessWidget {
     final m = missions[index];
     final open = progress.unlocked(index);
     final best = progress.best(index);
-    return Padding(
+    final row = Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Opacity(
         opacity: open ? 1 : .55,
@@ -1187,6 +1246,7 @@ class _LevelRow extends StatelessWidget {
         ),
       ),
     );
+    return current ? _Reveal(child: row) : row;
   }
 }
 

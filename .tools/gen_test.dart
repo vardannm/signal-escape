@@ -100,20 +100,26 @@ void main() {
     const seed = int.fromEnvironment('SEED', defaultValue: 1);
     const minTaps = int.fromEnvironment('TAPS', defaultValue: 3);
     const maxTaps = int.fromEnvironment('MAXTAPS', defaultValue: 99);
-    const copCount = int.fromEnvironment('COPS', defaultValue: 2);
+    const copMin = int.fromEnvironment('COPS', defaultValue: 2);
+    const copMax = int.fromEnvironment('MAXCOPS', defaultValue: copMin);
+    const minSignals = int.fromEnvironment('MINSIG', defaultValue: 2);
+    const turnsMax = int.fromEnvironment('TURNS', defaultValue: 3);
+    final seenRoutes = <String>{};
     const count = int.fromEnvironment('COUNT', defaultValue: 5);
     const tries = int.fromEnvironment('TRIES', defaultValue: 400);
     final rng = math.Random(seed);
     int found = 0;
     for (int attempt = 0; attempt < tries && found < count; attempt++) {
-      final path = walk(rng, 1 + rng.nextInt(3), true);
+      final copCount = copMin + rng.nextInt(copMax - copMin + 1);
+      final path = walk(rng, 1 + rng.nextInt(turnsMax), true);
       if (path == null) continue;
       final pathCross = crossings(path).toSet().toList();
       if (pathCross.length < 3) continue;
       final speed = 40.0 + rng.nextInt(15);
       final patrols = <({RouteLine road, double start})>[];
       for (int k = 0; k < copCount; k++) {
-        final route = walk(rng, rng.nextDouble() < .35 ? 1 : 0, false);
+        final roll = rng.nextDouble();
+        final route = walk(rng, roll < .55 ? 0 : roll < .88 ? 1 : 2, false);
         if (route == null) continue;
         final road = RouteLine(route, 30.0 + rng.nextInt(28));
         // Patrols must cross the getaway route.
@@ -127,6 +133,15 @@ void main() {
       final shared = pathCross.toList()..shuffle(rng);
       for (final p in shared.take(math.min(5, 2 + rng.nextInt(3)))) {
         lights[p] = rng.nextBool();
+      }
+      // Sometimes a light only a patrol uses, to hold it far away.
+      if (rng.nextDouble() < .35) {
+        final away = [
+          for (final p in patrols) ...crossings(p.road.nodes),
+        ].where((p) => !lights.containsKey(p)).toList();
+        if (away.isNotEmpty && lights.length < 6) {
+          lights[away[rng.nextInt(away.length)]] = rng.nextBool();
+        }
       }
       final route = RouteLine(path, speed);
       final probe = Mission('?', 'Hard', 40, '', route, lights, patrols, par: 0);
@@ -166,6 +181,9 @@ void main() {
       ];
       if (rushed.isNotEmpty) continue;
       if (taps.length < minTaps || taps.length > maxTaps) continue;
+      if (taps.map((t) => t.$2).toSet().length < minSignals) continue;
+      final signature = path.map(o).join();
+      if (!seenRoutes.add(signature)) continue;
       final robust = taps.indexed.every(
         (t) =>
             bfs.play(probe, taps, -.25, t.$1) > 0 &&
@@ -180,6 +198,12 @@ void main() {
           par: par);
       if (bfs.play(real, taps) < 0) continue;
       found++;
+      String pt(Offset p) => '[${p.dx.round()},${p.dy.round()}]';
+      print('@@{"best":${best.toStringAsFixed(2)},"clock":$clock,"par":$par,'
+          '"speed":$speed,"path":[${path.map(pt).join(",")}],'
+          '"lights":[${lights.entries.map((e) => "[${e.key.dx.round()},${e.key.dy.round()},${e.value}]").join(",")}],'
+          '"patrols":[${patrols.map((p) => "{\"nodes\":[${p.road.nodes.map(pt).join(",")}],\"speed\":${p.road.speed},\"start\":${p.start.round()}}").join(",")}],'
+          '"taps":[${taps.map((t) => "[${t.$1},${t.$2}]").join(",")}]}');
       print('// seed $seed #$attempt best ${best.toStringAsFixed(2)} '
           'drive ${(route.length / speed).toStringAsFixed(1)} '
           'taps ${taps.length} $taps');
@@ -198,5 +222,5 @@ void main() {
       print('    ],\n    par: $par,\n  ),');
     }
     print('done: $found found');
-  }, timeout: const Timeout(Duration(minutes: 30)));
+  }, timeout: const Timeout(Duration(minutes: 90)));
 }

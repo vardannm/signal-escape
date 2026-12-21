@@ -1,10 +1,10 @@
 # Night Run
 
-A portrait Flutter game about timing a getaway through fifteen city maps in three districts: Downtown, Harbor and Neon Heights. The app opens with a short intro: a start light counts down, the car launches, and the title and menu slide in. Tap anywhere to skip it.
+A portrait Flutter game about timing a getaway through fifty city maps in ten districts, from Downtown and the Harbor to Neon Heights, the Rail Yards, the Airport and finally The Grid. The app opens with a short intro: a start light counts down, the car launches, and the title and menu slide in. Tap anywhere to skip it.
 
 Tap **Start Run** to send your car from A to B. Tap any round signal to rotate the green arrows. You can also set the lights before starting. The green arrows control entry into the intersection, including the entrance to a turn. A vehicle that has crossed its stop line will continue through.
 
-Your driver stops far enough back to let a patrol pass. A patrol waiting on red can still spot the car. Keep clear of the red circles and reach B before the timer reaches zero. Patrols repeat their routes from the opposite edge. In Harbor and Neon Heights, some patrols turn at a crossing, and some drive in convoy.
+Your driver stops far enough back to let a patrol pass. A patrol waiting on red can still spot the car. Keep clear of the red circles and reach B before the timer reaches zero. Patrols repeat their routes from the opposite edge. In later districts some patrols turn at a crossing, drive in convoy or come head-on along your street, and some signals sit off your route so you can hold a patrol far away. Difficulty runs from Easy to Master.
 
 ## Progress, stars and coins
 
@@ -47,7 +47,7 @@ The APK uses the debug signing key for local playtesting. Serve the contents of 
 
 ## Making levels
 
-Two development scripts live in the ignored `.tools` folder. `gen_test.dart` builds random layouts and keeps only fair ones. A fair layout fails if you never touch a signal, has a solution found by beam search, and has no taps closer than half a second apart. Each tap of that solution must still work a quarter second early or late. It prints each layout as code with a clock and par time. `bfs_test.dart` reports the fastest escape and the timing slack of every mission. Run them with the flutter test command.
+Two development scripts live in the ignored `.tools` folder. `gen_test.dart` builds random layouts and keeps only fair ones. A fair layout fails if you never touch a signal, has a solution found by beam search, and has no taps closer than half a second apart. Each tap of that solution must still work a quarter second early or late. It prints each layout as code with a clock and par time. `bfs_test.dart` reports the fastest escape and the timing slack of every mission. Run them with the flutter test command. `import_levels.cjs` turns the generator output into missions, ordered by difficulty with names and tips that match each layout, and writes their solutions for the tests.
 
 ```sh
 flutter test .tools/gen_test.dart --dart-define=SEED=7 --dart-define=COPS=3 --dart-define=TAPS=4

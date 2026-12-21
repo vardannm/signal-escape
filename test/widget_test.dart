@@ -63,7 +63,7 @@ void main() {
       await settle(tester);
     }
 
-    expect(find.text('1 / ${missions.length} CLEARED'), findsOneWidget);
+    expect(find.textContaining('1 / ${missions.length} CLEARED'), findsOneWidget);
     await tester.tap(find.byTooltip('Settings'));
     await settle(tester);
     await press('Sound effects');
